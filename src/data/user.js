@@ -103,6 +103,16 @@ const INFO = {
 			link: getArticleLink("life-simulator"),
 		},
 		{
+			slug: "neat-creatures",
+			title: "NEAT Creatures",
+			description:
+				"Work in progress: a C++ sandbox to explore neuroevolution. Creature brains grow with NEAT in a predator and prey ecosystem and a hide-and-seek game. I'm bringing it to UE5 next.",
+			tech: "C++17 • NEAT • Dear ImGui",
+			engine: "C++",
+			image: "/Portfolio/images/neat-creatures/ecosystem.jpg",
+			link: getArticleLink("neat-creatures"),
+		},
+		{
 			slug: "dragon-scout",
 						title: "Dragon Scout",
 			description:
