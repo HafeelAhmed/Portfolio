@@ -1,58 +1,41 @@
-import React, { useEffect } from "react";
+import React from "react";
+import { Link } from "react-router-dom";
 
-import NavBar from "../components/common/navBar";
+import Layout from "../components/common/layout";
 import Seo from "../components/common/seo";
-import Footer from "../components/common/footer";
-import Logo from "../components/common/logo";
 import AllProjects from "../components/projects/allProjects";
 
+import INFO from "../data/user";
 import SEO from "../data/seo";
 
-import "./styles/projects.css";
+const sideQuests = INFO.projects
+	.map((project) => project.slug)
+	.filter((slug) => !INFO.mainProjects.includes(slug));
 
 const Projects = () => {
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
-
 	const currentSEO = SEO.find((item) => item.page === "projects");
 
 	return (
-		<React.Fragment>
-			<Seo
-				title={currentSEO.title}
-				description={currentSEO.description}
-				path={currentSEO.path}
-				keywords={currentSEO.keywords}
-			/>
+		<Layout active="projects">
+			<Seo {...currentSEO} />
 
-			<div className="page-content">
-				<NavBar active="projects" />
-				<div className="content-wrapper">
-					<div className="projects-logo-container">
-						<div className="projects-logo">
-							<Logo width={46} />
-						</div>
-					</div>
-					<div className="projects-container">
-						<div className="title projects-title">Projects</div>
+			<div className="wrap page">
+				<h1>Projects</h1>
+				<p className="page-lead">
+					Pick a level. The main ones have full{" "}
+					<Link to="/Portfolio/articles">write-ups</Link>. The side
+					quests are short.
+				</p>
 
-						<div className="subtitle projects-subtitle">
-							Games and prototypes I've built, mostly in Unreal
-							Engine 5, plus a C++ simulation project. Open any
-							of them to see what I built and how.
-						</div>
+				<h2 className="section-title">Main levels</h2>
+				<AllProjects slugs={INFO.mainProjects} />
 
-						<div className="projects-list">
-							<AllProjects />
-						</div>
-					</div>
-					<div className="page-footer">
-						<Footer />
-					</div>
-				</div>
+				<h2 className="section-title">
+					Side quests: small games and prototypes
+				</h2>
+				<AllProjects slugs={sideQuests} small />
 			</div>
-		</React.Fragment>
+		</Layout>
 	);
 };
 

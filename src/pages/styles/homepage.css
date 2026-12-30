@@ -1,155 +1,122 @@
-@import "../../data/styles.css";
-
-.homepage-logo-container {
-	display: flex;
-	justify-content: left;
-	align-items: center;
-	padding-top: 130px;
-	/* Reserve the full logo height. The logo shrinks and turns fixed while
-	   scrolling; without this the page height changes with it, and near the
-	   bottom of the page the scroll position and logo size feed back into
-	   each other and the page jitters. */
-	height: 80px;
+.hero {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	grid-template-rows: auto 1fr;
+	column-gap: 24px;
+	padding: 64px 0 24px;
 }
 
-.homepage-container {
-	padding-top: 25px;
+.hero h1 {
+	font-size: clamp(3rem, 7.5vw, 5.4rem);
+	font-weight: 900;
+	line-height: 0.95;
+	letter-spacing: -0.035em;
 }
 
-.homepage-first-area {
+.hero-tagline {
+	margin: 22px 0 10px;
+	font-size: 1.4rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.hero-status {
+	max-width: 42ch;
+	color: var(--ink-soft);
+}
+
+.hero-scene {
+	grid-column: 2;
+	grid-row: 1 / span 2;
+	align-self: center;
+}
+
+.menu {
+	max-width: 420px;
+	margin-top: 20px;
+	background: var(--ink);
+	box-shadow: 0 var(--edge) 0 #000;
+}
+
+.menu-item {
+	position: relative;
 	display: flex;
+	align-items: baseline;
 	justify-content: space-between;
+	gap: 16px;
+	padding: 12px 22px;
+	color: var(--on-ink);
+	text-decoration: none;
+	transition: padding 0.12s;
+}
+
+.menu-label {
+	font-size: 1.5rem;
+	font-weight: 700;
+}
+
+.menu-hint {
+	color: var(--on-ink-soft);
+	font-size: 0.95rem;
+}
+
+/* The player cube is the menu cursor. */
+.menu-item::before {
+	content: "";
+	position: absolute;
+	left: 20px;
+	top: 50%;
+	width: 16px;
+	height: 16px;
+	margin-top: -8px;
+	background: var(--player);
+	opacity: 0;
+}
+
+.menu-item:hover,
+.menu-item:focus-visible {
+	padding-left: 52px;
+	background: var(--gate);
+	color: var(--ink);
+}
+
+.menu-item:hover::before,
+.menu-item:focus-visible::before {
+	opacity: 1;
+}
+
+.menu-item:hover .menu-hint,
+.menu-item:focus-visible .menu-hint {
+	color: var(--ink);
+}
+
+.job {
+	display: flex;
 	align-items: center;
+	gap: 20px;
+	max-width: 480px;
+	padding: 18px 22px;
 }
 
-.homepage-first-area-left-side {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
+.job p {
+	margin: 4px 0 0;
+	color: var(--ink-soft);
 }
 
-.homepage-title {
-	width: 85% !important;
-}
-
-.homepage-subtitle {
-	width: 85% !important;
-}
-
-.homepage-first-area-right-side {
-	display: flex;
-	align-items: center;
-}
-
-.homepage-image-container {
-	width: 370px;
-	height: 370px;
-}
-
-.homepage-image-wrapper {
-	overflow: hidden;
-	border-radius: 10%;
-	transform: rotate(3deg);
-}
-
-.homepage-image-wrapper img {
-	width: 100%;
-}
-
-.homepage-socials {
-	display: flex;
-	justify-content: left;
-	align-items: center;
-	padding-top: 30px;
-}
-
-.homepage-social-icon {
-	padding-right: 20px;
-	font-size: 25px;
-	transition: color 0.2s ease-in-out;
-	color: var(--secondary-color);
-}
-
-.homepage-social-icon:hover {
-	color: var(--primary-color);
-}
-
-.homepage-after-title {
-	display: flex;
-}
-
-.homepage-projects {
-	flex-basis: 300px;
-	padding-top: 40px;
-}
-
-.homepage-articles {
-	flex-basis: 900px;
-	padding-top: 30px;
-	margin-left: -30px;
-}
-
-.homepage-article {
-	padding-bottom: 5px;
-}
-
-.homepage-works {
-	flex-basis: 600px;
-	padding-top: 30px;
-}
-
-@media (max-width: 1024px) {
-	.homepage-first-area {
-		flex-direction: column;
-	}
-
-	.homepage-first-area-left-side {
+@media (max-width: 860px) {
+	.hero {
 		display: flex;
-		flex-direction: column; /* Changed: set direction to column */
-		align-items: flex-start;
-		width: 100%;
-		order: 2;
-	}
-
-	.homepage-title {
-		width: 100% !important;
-		margin-top: 20px;
-		order: 2;
-	}
-
-	.homepage-subtitle {
-		width: 100% !important;
-		margin-top: 10px;
-		order: 3;
-	}
-
-	.homepage-first-area-right-side {
-		width: 100%;
-		order: 1;
-	}
-
-	.homepage-image-container {
-		padding-top: 50px;
-		padding-bottom: 50px;
-		margin-left: 10px;
-		order: 1;
-	}
-
-	.homepage-after-title {
 		flex-direction: column;
+		padding-top: 36px;
 	}
 
-	.homepage-projects {
-		flex-basis: auto;
+	.hero-scene {
+		order: 2;
+		margin: 12px 0;
 	}
 
-	.homepage-articles {
-		flex-basis: auto;
-	}
-
-	.homepage-works {
-		flex-basis: auto;
-		margin-left: -25px;
-		margin-right: -25px;
+	.menu {
+		order: 3;
+		max-width: none;
 	}
 }

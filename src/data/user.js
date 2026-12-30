@@ -6,6 +6,7 @@ const INFO = {
 		name: "Hafeel Ahmed S",
 		email: "hafeelahmed06@gmail.com",
 		logo: "/Portfolio/logo.png",
+		aiPortfolio: "https://hafeelahmed.github.io/AI/",
 	},
 
 	socials: {
@@ -19,50 +20,46 @@ const INFO = {
 	},
 
 	homepage: {
-		title: "Gameplay Programmer & Unreal Engine Developer",
+		title: "Hafeel Ahmed",
+		tagline: "I build gameplay mechanics in Unreal Engine 5.",
 		description:
-			"I write gameplay code in Unreal Engine 5, in C++ and Blueprints. Right now I'm at Tenderizer Games, working on AI and navigation for ARES 2192. I'm based in Thanjavur, Tamil Nadu, India.",
+			"Right now I'm at Tenderizer Games, working on AI and navigation for ARES 2192. I'm based in Dubai, UAE.",
 		// Projects shown on the homepage, in this order.
-		featured: ["ares2192", "momentum-cube", "life-simulator"],
+		featured: [
+			"ares2192",
+			"momentum-cube",
+			"life-simulator",
+			"neat-creatures",
+		],
 	},
 
 	about: {
-		title: "Hafeel Ahmed, gameplay programmer",
-		description: (
-			<>
-				I'm a gameplay programmer and Unreal Engine developer based in
-				Thanjavur, Tamil Nadu, India. I've spent a little over
-				three years building games in <strong>Unreal Engine 5</strong>,
-				mostly in <strong>C++ and Blueprints</strong>.
-				<br />
-				<br />
-				I currently work at <strong>Tenderizer Games</strong> on{" "}
-				<strong>ARES 2192</strong>, a sci-fi racer. I work on its AI and
-				navigation, which covers vehicle AI, car pathfinding, NPC
-				behaviour and a Buddy AI companion. I've also made the space
-				station hub easier to find your way around.
-				<br />
-				<br />
-				I have a B.Tech in Computer Science and Engineering, specialised
-				in AI and Machine Learning. Outside Unreal I write plain C++,
-				like Grid Evolution, an artificial-life simulation where small
-				neural networks learn to survive through mutation and
-				selection.
-				<br />
-				<br />
-				When I build a mechanic I block it out with basic shapes first
-				and lean on print statements to see what each part is doing.
-				When something breaks, I go back through the logs until I find
-				where it started. Working on my own taught me to pick ideas I
-				can actually finish, and to put mechanics on a shared base
-				class so the next one is cheap to add.
-				<br />
-				<br />
-				Outside of work I read manhwa, and I like reading about
-				physics, jet engines and science fiction.
-			</>
-		),
+		title: "About me",
+		lead: "I'm Hafeel, a gameplay programmer and Unreal Engine developer in Dubai, UAE.",
+		// Every skill names the projects on this site where you can see it.
+		skills: [
+			{ name: "Unreal Engine 5", seenIn: ["momentum-cube", "ares2192"] },
+			{ name: "Blueprints", seenIn: ["momentum-cube", "dragon-scout"] },
+			{ name: "Puzzle mechanics", seenIn: ["momentum-cube"] },
+			{ name: "Behavior Trees", seenIn: ["dragon-scout"] },
+			{ name: "AI Perception", seenIn: ["dragon-scout"] },
+			{ name: "Multiplayer replication", seenIn: ["choose-your-side"] },
+			{ name: "Unity and C#", seenIn: ["tap-to-boom"] },
+			{
+				name: "Directing Claude Code",
+				seenIn: ["life-simulator", "neat-creatures"],
+			},
+		],
 	},
+
+	// The big ones, in this order. Every other project is a side quest.
+	mainProjects: [
+		"ares2192",
+		"momentum-cube",
+		"life-simulator",
+		"neat-creatures",
+		"grid-evolution",
+	],
 
 	/*
 	 * Projects.
@@ -74,7 +71,7 @@ const INFO = {
 	projects: [
 		{
 			slug: "ares2192",
-						title: "ARES 2192",
+			title: "ARES 2192",
 			description:
 				"Sci-fi racer with a space station hub and races on a terraformed Mars. I work on its vehicle AI, NPCs and navigation.",
 			tech: "Unreal Engine 5 • C++ • Blueprints",
@@ -84,7 +81,7 @@ const INFO = {
 		},
 		{
 			slug: "grid-evolution",
-						title: "Grid Evolution",
+			title: "Grid Evolution",
 			description:
 				"Artificial-life simulation in C++17 and raylib. Small neural networks learn to forage and survive through mutation and selection.",
 			tech: "C++17 • raylib • OpenCL",
@@ -96,8 +93,8 @@ const INFO = {
 			slug: "life-simulator",
 			title: "Life Simulator",
 			description:
-				"My Grid Evolution simulation running in Unreal Engine 5, in 3D and with smooth movement instead of a grid.",
-			tech: "Unreal Engine 5 • C++20",
+				"Creatures with small neural networks learn to eat, fight and survive in a 3D arena. My concept and direction, built with Claude Code.",
+			tech: "Unreal Engine 5.8 • C++20 • Neuroevolution",
 			engine: "UE5",
 			image: "/Portfolio/images/life-simulator/start.jpg",
 			link: getArticleLink("life-simulator"),
@@ -106,7 +103,7 @@ const INFO = {
 			slug: "neat-creatures",
 			title: "NEAT Creatures",
 			description:
-				"Work in progress: a C++ sandbox to explore neuroevolution. Creature brains grow with NEAT in a predator and prey ecosystem and a hide-and-seek game. I'm bringing it to UE5 next.",
+				"A sandbox where creature brains grow new neurons as they evolve, in a predator and prey world and a game of hide and seek. My concept and direction, built with Claude Code.",
 			tech: "C++17 • NEAT • Dear ImGui",
 			engine: "C++",
 			image: "/Portfolio/images/neat-creatures/ecosystem.jpg",
@@ -114,7 +111,7 @@ const INFO = {
 		},
 		{
 			slug: "dragon-scout",
-						title: "Dragon Scout",
+			title: "Dragon Scout",
 			description:
 				"An enemy AI prototype built on AI Perception and Behavior Trees. The enemy patrols, spots the player, chases them and attacks.",
 			tech: "Unreal Engine 5 • Behavior Trees • AI Perception",
@@ -146,7 +143,7 @@ const INFO = {
 		},
 		{
 			slug: "choose-your-side",
-						title: "Choose Your Side",
+			title: "Choose Your Side",
 			description:
 				"A multiplayer prototype where players host or join a session, pick Red or Blue in the lobby and spawn into the match on that team.",
 			tech: "Unreal Engine 5 • Online Subsystem • Replication",
@@ -177,60 +174,32 @@ const INFO = {
 		},
 		{
 			slug: "momentum-cube",
-						title: "Momentum Cube",
+			title: "Momentum Cube",
 			description:
-				"Puzzle game with moving platforms, lasers and destructible blocks, all built on one reusable mechanic base class.",
-			tech: "Unreal Engine 5 • C++ • Blueprints",
+				"A puzzle game about a red cube, some lasers and a few platforms that don't have your best interests at heart. Five levels, built entirely in Blueprints.",
+			tech: "Unreal Engine 5 • Blueprints",
 			engine: "UE5",
 			image: "/Portfolio/images/projects/momentum-cube.jpg",
-			video: "/Portfolio/videos/momentum-cube.mp4",
 			link: getArticleLink("momentum-cube"),
-			type: "Game",
-			role: "Gameplay programmer",
-			tools: ["Unreal Engine 5", "C++", "Blueprints"],
-			overview: [
-				"A puzzle game where you move a cube through levels built from a handful of mechanics: moving platforms, lasers, kill zones and destructible actors.",
-			],
-			contributions: [
-				"A base mechanic Blueprint class that every puzzle element inherits from.",
-				"Moving platforms driven by their own path and timing maths.",
-				"Lasers that kill the player or destroy actors they hit, with a dissolve effect.",
-				"Collision responses and feedback so the player can tell what just happened.",
-			],
-			process: [
-				"I started with the base class, so a new mechanic only has to add its own behaviour. That made new levels quick to put together.",
-				"The laser casts a ray from its origin and spawns the beam mesh. If the ray hits the player or a destructible actor, it plays a dissolve and destroys it.",
-			],
 		},
 		{
 			slug: "escape-protocol",
-						title: "Escape Protocol",
+			title: "Escape Protocol",
 			description:
-				"A small escape game inspired by Among Us. You finish tasks around a spaceship to get out.",
-			tech: "Unreal Engine 5 • Blueprints • MetaSounds",
+				"A small game inspired by Among Us. You flip switches and complete tasks.",
+			tech: "Unreal Engine 5",
 			engine: "UE5",
 			image: "/Portfolio/images/projects/escape-protocol.jpg",
 			video: "/Portfolio/videos/escape-protocol.mp4",
 			link: getArticleLink("escape-protocol"),
 			type: "Game",
-			role: "Gameplay programmer",
-			tools: ["Unreal Engine 5", "Blueprints", "MetaSounds"],
 			overview: [
-				"You walk around a spaceship and complete small tasks and puzzles to escape. The map layout follows the Among Us ship, because its flow is easy to read.",
-			],
-			contributions: [
-				"The task system and the individual tasks and puzzles.",
-				"A HUD element that shows the direction and distance to the next task.",
-				"Sound effects (royalty-free) hooked up through MetaSounds.",
-				"The level layout.",
-			],
-			process: [
-				"Each task is its own Blueprint built on the same structure, so they can be added or changed without touching the others.",
+				"You flip switches and complete tasks. Finishing one brings up the next.",
 			],
 		},
 		{
 			slug: "hide-as-prop",
-						title: "Hide as Prop",
+			title: "Hide as Prop",
 			description:
 				"A prop-hunt style prototype. You turn into objects around you to hide, and drop decoy copies of yourself to fool the enemy.",
 			tech: "Unreal Engine 5 • Blueprints",
@@ -255,31 +224,22 @@ const INFO = {
 		},
 		{
 			slug: "endless-cube-runner",
-						title: "Endless Cube Runner",
+			title: "Endless Cube Runner",
 			description:
-				"Endless runner on procedurally spawned platforms, with moving obstacles and swinging hammers.",
-			tech: "Unreal Engine 5 • Blueprints",
+				"An endless runner in Unreal Engine 5, with static and moving obstacles.",
+			tech: "Unreal Engine 5",
 			engine: "UE5",
 			image: "/Portfolio/images/projects/endless-cube-runner.jpg",
 			video: "/Portfolio/videos/endless-cube-runner.mp4",
 			link: getArticleLink("endless-cube-runner"),
 			type: "Game",
-			role: "Gameplay programmer, level designer",
-			tools: ["Unreal Engine 5", "Blueprints"],
 			overview: [
-				"You steer a cube along a track that keeps generating in front of you, dodging obstacles that move across it.",
-			],
-			contributions: [
-				"Platform generator that spawns new track sections and obstacles as you go.",
-				"Moving obstacles and swinging hammers.",
-			],
-			process: [
-				"Track sections and obstacles spawn ahead of the player in real time. The hammers swing on a calculated rotation arc, with timing set to match the difficulty curve.",
+				"My first Unity project came from tutorials. I then made my own endless version in Unreal Engine 5. Some obstacles stay put. Others come to you.",
 			],
 		},
 		{
 			slug: "tap-to-boom",
-						title: "Tap to Boom",
+			title: "Tap to Boom",
 			description:
 				"A 2D arcade game in Unity. Bombs fall and you tap them before they land, and three misses end the game.",
 			tech: "Unity • C#",

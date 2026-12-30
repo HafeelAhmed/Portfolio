@@ -1,105 +1,38 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
-import { faLinkedin, faDiscord } from "@fortawesome/free-brands-svg-icons";
+import {
+	faDiscord,
+	faLinkedin,
+} from "@fortawesome/free-brands-svg-icons";
 
 import INFO from "../../data/user";
 
-import "./styles/socials.css";
-
-const Socials = () => {
-	return (
-		<div className="socials">
-			{/*
-			<div className="social">
-				<a href={INFO.socials.twitter} target="_blank" rel="noreferrer">
-					<div className="social-icon">
-						<FontAwesomeIcon
-							icon={faTwitter}
-							className="social-icon"
-						/>
-					</div>
-					<div className="social-text">Follow on Twitter</div>
-				</a>
-			</div> 
-
-			<div className="social">
-				<a href={INFO.socials.github} target="_blank" rel="noreferrer">
-					<div className="social-icon">
-						<FontAwesomeIcon
-							icon={faGithub}
-							className="social-icon"
-						/>
-					</div>
-					<div className="social-text">Follow on GitHub</div>
-				</a>
-			</div>*/}
-
-			<div className="social">
-				<a
-					href={INFO.socials.linkedin}
-					target="_blank"
-					rel="noreferrer"
-				>
-					<div className="social-icon">
-						<FontAwesomeIcon
-							icon={faLinkedin}
-							className="social-icon"
-						/>
-					</div>
-					<div className="social-text">Follow on LinkedIn</div>
-				</a>
-			</div>
-
-			<div className="social">
-				<a
-					href={INFO.socials.discord}
-					target="_blank"
-					rel="noreferrer"
-				>
-					<div className="social-icon">
-						<FontAwesomeIcon
-							icon={faDiscord}
-							className="social-icon"
-						/>
-					</div>
-					<div className="social-text">DM on Discord</div>
-				</a>
-			</div>
-				{/*
-			<div className="social">
-				<a
-					href={INFO.socials.instagram}
-					target="_blank"
-					rel="noreferrer"
-				>
-					<div className="social-icon">
-						<FontAwesomeIcon
-							icon={faInstagram}
-							className="social-icon"
-						/>
-					</div>
-					<div className="social-text">Follow on Instagram</div>
-				</a>
-			</div>*/}
-
-			<div className="email">
-				<div className="email-wrapper">
-					<a
-						href={`mailto:${INFO.main.email}`}
-						target="_blank"
-						rel="noreferrer"
-					>
-						<div className="social-icon">
-							<FontAwesomeIcon icon={faEnvelope} />
-						</div>
-
-						<div className="social-text">{INFO.main.email}</div>
-					</a>
-				</div>
-			</div>
-		</div>
-	);
-};
+const Socials = () => (
+	<div className="plate-row">
+		<a className="plate" href={`mailto:${INFO.main.email}`}>
+			<FontAwesomeIcon icon={faEnvelope} />
+			{INFO.main.email}
+		</a>
+		<a
+			className="plate"
+			href={INFO.socials.linkedin}
+			target="_blank"
+			rel="noreferrer"
+		>
+			<FontAwesomeIcon icon={faLinkedin} />
+			LinkedIn
+		</a>
+		<a
+			className="plate"
+			href={INFO.socials.discord}
+			target="_blank"
+			rel="noreferrer"
+		>
+			<FontAwesomeIcon icon={faDiscord} />
+			Discord
+		</a>
+	</div>
+);
 
 export default Socials;

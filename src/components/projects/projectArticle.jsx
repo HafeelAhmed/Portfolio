@@ -1,5 +1,7 @@
 import React from "react";
 
+import Clip from "../common/clip";
+
 // Builds the detail page for a project from its entry in data/user.js.
 export function projectToArticle(project) {
 	return {
@@ -47,25 +49,19 @@ const ProjectArticle = ({ project }) => {
 
 			<figure className="article-figure">
 				{video ? (
-					<video
-						src={video}
-						poster={image}
-						autoPlay
-						muted
-						loop
-						playsInline
-						controls
-					/>
+					<Clip src={video} poster={image} />
 				) : (
 					<img src={image} alt={title} />
 				)}
 			</figure>
 
-			<div className="project-info-grid project-info-grid-3">
-				<div className="project-info-card">
-					<span>Role</span>
-					<strong>{role}</strong>
-				</div>
+			<div className="project-info-grid">
+				{role && (
+					<div className="project-info-card">
+						<span>Role</span>
+						<strong>{role}</strong>
+					</div>
+				)}
 				<div className="project-info-card">
 					<span>Built with</span>
 					<strong>{engine}</strong>

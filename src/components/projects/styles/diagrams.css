@@ -1,0 +1,172 @@
+.diagram {
+	margin: 32px 0;
+}
+
+.diagram-body {
+	padding: 28px;
+	background: #d6d9d1;
+	box-shadow: 0 var(--edge) 0 var(--slab-side);
+}
+
+.node {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 12px 16px;
+	background: var(--slab);
+	box-shadow: 0 4px 0 #9da196;
+	font-size: 0.95rem;
+	line-height: 1.4;
+}
+
+.article-content .node {
+	max-width: none;
+}
+
+.node-dark {
+	background: var(--ink);
+	color: var(--on-ink);
+	box-shadow: 0 4px 0 #000;
+}
+
+.node-danger {
+	background: var(--player);
+	color: #fff;
+	box-shadow: 0 4px 0 #8e150c;
+}
+
+.node-good {
+	background: #187a2a;
+	color: #fff;
+	box-shadow: 0 4px 0 #0d4d19;
+}
+
+.node-choice {
+	background: var(--gate);
+	box-shadow: 0 4px 0 #a98809;
+}
+
+/* Steps wrap onto new lines; each one after the first carries its own arrow. */
+.flow {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	gap: 22px 34px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.flow .node {
+	position: relative;
+}
+
+.flow .node:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	left: calc(100% + 10px);
+	top: 50%;
+	margin-top: -8px;
+	border: 8px solid transparent;
+	border-left: 12px solid var(--ink);
+	border-right: 0;
+}
+
+.article-content .flow-loop {
+	margin: 24px 0 0;
+	font-weight: 600;
+}
+
+.split {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 32px;
+	align-items: start;
+}
+
+.split h4 {
+	margin: 0 0 14px;
+	font-size: 1rem;
+}
+
+.family ul {
+	display: grid;
+	gap: 14px;
+	margin: 0 0 0 18px;
+	padding: 18px 0 0 22px;
+	border-left: 3px solid var(--ink);
+	list-style: none;
+}
+
+.family li {
+	position: relative;
+}
+
+.family li::before {
+	content: "";
+	position: absolute;
+	left: -22px;
+	top: 50%;
+	width: 22px;
+	border-top: 3px solid var(--ink);
+}
+
+.diagram-svg {
+	width: 100%;
+	max-width: 560px;
+	height: auto;
+	margin-inline: auto;
+}
+
+.diagram-svg text {
+	fill: var(--ink);
+	font-family: var(--sans);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.growth {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 28px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.growth svg {
+	width: 100%;
+	max-width: 220px;
+	margin: 0 auto 14px;
+}
+
+.growth span {
+	display: block;
+	font-size: 0.95rem;
+	font-weight: 600;
+	line-height: 1.4;
+	text-align: center;
+}
+
+@media (max-width: 640px) {
+	.diagram-body {
+		padding: 20px 18px 24px;
+	}
+
+	.flow,
+	.growth {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.flow {
+		gap: 34px;
+	}
+
+	.flow .node:not(:last-child)::after {
+		left: 50%;
+		top: calc(100% + 13px);
+		margin: 0 0 0 -8px;
+		border: 8px solid transparent;
+		border-top: 12px solid var(--ink);
+		border-bottom: 0;
+	}
+}

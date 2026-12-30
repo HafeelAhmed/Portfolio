@@ -1,117 +1,65 @@
-.about-logo-container {
-	display: flex;
-	justify-content: left;
-	padding-top: 25px;
+.profile {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 64px;
+	align-items: start;
 }
 
-.about-logo {
-	display: flex;
-	position: fixed;
-	border: 1px solid white;
-	border-radius: 50%;
-	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
-	top: 4vh;
+.profile-text {
+	max-width: 66ch;
 }
 
-.about-container {
-	display: flex;
-	flex-direction: column;
-	height: 100%;
-	margin: 0;
-	padding-top: 120px;
+.profile-text .page-lead {
+	margin-bottom: 32px;
+	color: var(--ink);
+	font-weight: 600;
 }
 
-.about-main {
-	display: flex;
-}
-
-.about-right-side {
-	flex-basis: 900px;
-}
-
-.about-title {
-	width: 100% !important;
-}
-
-.about-subtitle {
-	width: 80% !important;
-}
-
-.about-left-side {
-	display: flex;
-	flex-direction: column;
-	flex-basis: 300px;
-}
-
-.about-image-container {
-	width: 370px;
-}
-
-.about-image-wrapper {
-	display: inline-block;
-	overflow: hidden;
+.profile-photo {
 	width: 100%;
-	border-radius: 10%;
-	transform: rotate(3deg);
+	height: auto;
+	margin-top: 12px;
 }
 
-.about-image-wrapper img {
-	display: block;
-	width: 100%;
+.inventory {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 26px 20px;
+	margin: 24px 0 0;
+	padding: 0;
+	list-style: none;
 }
 
-.about-socials {
-	padding-top: 50px;
-	padding-bottom: 50px;
+.inventory li {
+	padding: 18px 20px 20px;
 }
 
-.about-socials-mobile {
-	display: none;
+.inventory p {
+	margin: 8px 0 0;
+	font-size: 0.95rem;
+	line-height: 1.5;
 }
 
-@media (max-width: 1024px) {
-	.about-logo {
-		z-index: 100;
-	}
-
-	.about-main {
-		flex-direction: column;
-	}
-
-	.about-subtitle {
-		padding-top: 20px !important;
-	}
-
-	.about-left-side {
-		flex-basis: 100%;
-		order: 1;
-	}
-
-	.about-right-side {
-		flex-basis: 100%;
-		order: 2;
-	}
-
-	.about-image-container {
-		padding-bottom: 40px;
-	}
-
-	.about-socials {
-		display: none;
-	}
-
-	.about-socials-mobile {
-		padding-top: 30px;
+@media (max-width: 860px) {
+	.profile {
 		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	.profile-photo {
+		order: -1;
+		width: 160px;
+		margin: 0;
+	}
+
+	.inventory {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
-@media (max-width: 600px) {
-	.about-container {
-		padding-top: 60px;
-	}
-
-	.about-image-container {
-		width: 80%;
+@media (max-width: 480px) {
+	.inventory {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }

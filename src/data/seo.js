@@ -7,15 +7,15 @@ const SEO = [
 		// Empty title: the homepage uses INFO.main.title as is.
 		title: "",
 		description:
-			"Hafeel Ahmed is a gameplay programmer and Unreal Engine 5 developer based in Thanjavur, Tamil Nadu, India. He works in C++ and Blueprints, currently on AI and navigation for ARES 2192 at Tenderizer Games.",
+			"Hafeel Ahmed is a gameplay programmer and Unreal Engine 5 developer based in Dubai, UAE. He is currently working on AI and navigation for ARES 2192 at Tenderizer Games.",
 		keywords: [
 			"Hafeel Ahmed",
 			"Gameplay Programmer",
 			"Unreal Engine developer",
 			"Unreal Engine 5",
-			"C++",
-			"Game Developer India",
-			"Tamil Nadu",
+			"Blueprints",
+			"Game Developer Dubai",
+			"Game Developer UAE",
 		],
 	},
 
@@ -24,13 +24,13 @@ const SEO = [
 		path: "/Portfolio/about",
 		title: "About",
 		description:
-			"About Hafeel Ahmed, a gameplay programmer and Unreal Engine developer in Thanjavur, Tamil Nadu, India, with three years of Unreal Engine 5 experience in C++ and Blueprints.",
+			"About Hafeel Ahmed, a gameplay programmer and Unreal Engine developer in Dubai, UAE, with a little over three years of building games in Unreal Engine 5.",
 		keywords: [
 			"Hafeel Ahmed",
 			"Gameplay Programmer",
-			"Unreal Engine developer India",
+			"Unreal Engine developer UAE",
 			"Unreal Engine 5",
-			"C++",
+			"Blueprints",
 		],
 	},
 
@@ -38,7 +38,7 @@ const SEO = [
 		page: "articles",
 		path: "/Portfolio/articles",
 		title: "Project write-ups",
-		description: "Write-ups of game and C++ projects by Hafeel Ahmed.",
+		description: "Write-ups of game and simulation projects by Hafeel Ahmed.",
 		keywords: ["Hafeel Ahmed", "Game Development", "Unreal Engine 5"],
 	},
 
@@ -47,12 +47,11 @@ const SEO = [
 		path: "/Portfolio/projects",
 		title: "Projects",
 		description:
-			"Games, prototypes and C++ simulation projects by Hafeel Ahmed, a gameplay programmer in Thanjavur, India, mostly built in Unreal Engine 5 with C++ and Blueprints.",
+			"Games, prototypes and artificial-life simulations by Hafeel Ahmed, a gameplay programmer in Dubai, UAE, mostly built in Unreal Engine 5.",
 		keywords: [
 			"Hafeel Ahmed",
 			"Game Projects",
 			"Unreal Engine 5",
-			"C++",
 			"Blueprints",
 		],
 	},
@@ -62,7 +61,7 @@ const SEO = [
 		path: "/Portfolio/contact",
 		title: "Contact",
 		description:
-			"Contact Hafeel Ahmed, gameplay programmer and Unreal Engine developer based in Thanjavur, Tamil Nadu, India.",
+			"Contact Hafeel Ahmed, gameplay programmer and Unreal Engine developer based in Dubai, UAE.",
 		keywords: ["Hafeel Ahmed", "Contact", "Game Developer"],
 	},
 ];

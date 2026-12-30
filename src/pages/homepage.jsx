@@ -1,15 +1,9 @@
-import React, { useState, useEffect } from "react";
-
+import React from "react";
 import { Link } from "react-router-dom";
-import { faMailBulk, faArrowRight } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLinkedin, faDiscord } from "@fortawesome/free-brands-svg-icons";
 
-import Logo from "../components/common/logo";
-import Footer from "../components/common/footer";
-import NavBar from "../components/common/navBar";
+import Layout from "../components/common/layout";
 import Seo, { personJsonLd } from "../components/common/seo";
-import Works from "../components/homepage/works";
+import BlockoutScene from "../components/homepage/blockoutScene";
 import AllProjects from "../components/projects/allProjects";
 
 import INFO from "../data/user";
@@ -17,154 +11,60 @@ import SEO from "../data/seo";
 
 import "./styles/homepage.css";
 
+const MENU = [
+	{ to: "/Portfolio/projects", label: "Projects", hint: "Pick a level" },
+	{ to: "/Portfolio/about", label: "About", hint: "Player profile" },
+	{ to: "/Portfolio/contact", label: "Contact", hint: "Say hello" },
+];
+
 const Homepage = () => {
-	const [stayLogo, setStayLogo] = useState(false);
-	const [logoSize, setLogoSize] = useState(80);
-	const [oldLogoSize, setOldLogoSize] = useState(80);
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
-
-	useEffect(() => {
-		const handleScroll = () => {
-			let scroll = Math.round(window.pageYOffset, 2);
-
-			let newLogoSize = 80 - (scroll * 4) / 10;
-
-			if (newLogoSize < oldLogoSize) {
-				if (newLogoSize > 40) {
-					setLogoSize(newLogoSize);
-					setOldLogoSize(newLogoSize);
-					setStayLogo(false);
-				} else {
-					setStayLogo(true);
-				}
-			} else {
-				setLogoSize(newLogoSize);
-				setStayLogo(false);
-			}
-		};
-
-		window.addEventListener("scroll", handleScroll);
-		return () => window.removeEventListener("scroll", handleScroll);
-	}, [logoSize, oldLogoSize]);
-
 	const currentSEO = SEO.find((item) => item.page === "home");
 
-	const logoStyle = {
-		display: "flex",
-		position: stayLogo ? "fixed" : "relative",
-		top: stayLogo ? "3vh" : "auto",
-		zIndex: 999,
-		border: stayLogo ? "1px solid white" : "none",
-		borderRadius: stayLogo ? "50%" : "none",
-		boxShadow: stayLogo ? "0px 4px 10px rgba(0, 0, 0, 0.25)" : "none",
-	};
-
 	return (
-		<React.Fragment>
-			<Seo
-				title={currentSEO.title}
-				description={currentSEO.description}
-				path={currentSEO.path}
-				keywords={currentSEO.keywords}
-				jsonLd={personJsonLd}
-			/>
+		<Layout active="home">
+			<Seo {...currentSEO} jsonLd={personJsonLd} />
 
-			<div className="page-content">
-				<NavBar active="home" />
-				<div className="content-wrapper">
-					<div className="homepage-logo-container">
-						<div style={logoStyle}>
-							<Logo width={logoSize} link={false} />
-						</div>
-					</div>
+			<section className="hero wrap">
+				<div className="hero-text">
+					<h1>{INFO.homepage.title}</h1>
+					<p className="hero-tagline">{INFO.homepage.tagline}</p>
+					<p className="hero-status">{INFO.homepage.description}</p>
+				</div>
 
-					<div className="homepage-container">
-						<div className="homepage-first-area">
-							<div className="homepage-first-area-left-side">
-								<div className="title homepage-title">
-									{INFO.homepage.title}
-								</div>
+				<nav className="menu" aria-label="Start menu">
+					{MENU.map(({ to, label, hint }) => (
+						<Link key={to} to={to} className="menu-item">
+							<span className="menu-label">{label}</span>
+							<span className="menu-hint">{hint}</span>
+						</Link>
+					))}
+				</nav>
 
-								<div className="subtitle homepage-subtitle">
-									{INFO.homepage.description}
-								</div>
-							</div>
+				<div className="hero-scene">
+					<BlockoutScene />
+				</div>
+			</section>
 
-							<div className="homepage-first-area-right-side">
-								<div className="homepage-image-container">
-									<div className="homepage-image-wrapper">
-										<img
-											src="/Portfolio/homepage.jpg"
-											alt="Hafeel Ahmed"
-											className="homepage-image"
-										/>
-									</div>
-								</div>
-							</div>
-						</div>
+			<div className="wrap page">
+				<h2 className="section-title">Start with these</h2>
+				<AllProjects slugs={INFO.homepage.featured} />
 
-						<div className="homepage-socials">
-							<a
-								href={INFO.socials.linkedin}
-								target="_blank"
-								rel="noreferrer"
-							>
-								<FontAwesomeIcon
-									icon={faLinkedin}
-									className="homepage-social-icon"
-								/>
-							</a>
-							<a
-								href={INFO.socials.discord}
-								target="_blank"
-								rel="noreferrer"
-							>
-								<FontAwesomeIcon
-									icon={faDiscord}
-									className="homepage-social-icon"
-								/>
-							</a>
-							<a
-								href={`mailto:${INFO.main.email}`}
-								target="_blank"
-								rel="noreferrer"
-							>
-								<FontAwesomeIcon
-									icon={faMailBulk}
-									className="homepage-social-icon"
-								/>
-							</a>
-						</div>
-
-						<div className="homepage-projects">
-							<AllProjects slugs={INFO.homepage.featured} />
-							<div className="projects-see-more">
-								<Link to="/Portfolio/projects">
-									<span>See all projects</span>
-									<FontAwesomeIcon
-										icon={faArrowRight}
-										className="projects-see-more-icon"
-									/>
-								</Link>
-							</div>
-						</div>
-
-						<div className="homepage-after-title">
-							<div className="homepage-works">
-								<Works />
-							</div>
-						</div>
-
-						<div className="page-footer">
-							<Footer />
-						</div>
+				<h2 className="section-title">Where I work</h2>
+				<div className="job slab">
+					<img
+						src="/Portfolio/TenderizerGames.jpg"
+						alt=""
+						width="72"
+						height="72"
+						loading="lazy"
+					/>
+					<div>
+						<h3>Tenderizer Games</h3>
+						<p>Game Developer, 2026 to present</p>
 					</div>
 				</div>
 			</div>
-		</React.Fragment>
+		</Layout>
 	);
 };
 

@@ -1,80 +1,109 @@
-import React, { useEffect } from "react";
+import React from "react";
+import { Link } from "react-router-dom";
 
-import NavBar from "../components/common/navBar";
+import Layout from "../components/common/layout";
 import Seo, { personJsonLd } from "../components/common/seo";
-import Footer from "../components/common/footer";
-import Logo from "../components/common/logo";
 import Socials from "../components/about/socials";
 
 import INFO from "../data/user";
 import SEO from "../data/seo";
+import { getArticleLink } from "../data/links";
 
 import "./styles/about.css";
 
-const About = () => {
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
+const titleOf = (slug) => INFO.projects.find((p) => p.slug === slug).title;
 
+const About = () => {
 	const currentSEO = SEO.find((item) => item.page === "about");
 
 	return (
-		<React.Fragment>
-			<Seo
-				title={currentSEO.title}
-				description={currentSEO.description}
-				path={currentSEO.path}
-				keywords={currentSEO.keywords}
-				jsonLd={personJsonLd}
-			/>
+		<Layout active="about">
+			<Seo {...currentSEO} jsonLd={personJsonLd} />
 
-			<div className="page-content">
-				<NavBar active="about" />
-				<div className="content-wrapper">
-					<div className="about-logo-container">
-						<div className="about-logo">
-							<Logo width={46} />
-						</div>
+			<div className="wrap page">
+				<div className="profile">
+					<div className="profile-text">
+						<h1>{INFO.about.title}</h1>
+						<p className="page-lead">{INFO.about.lead}</p>
+
+						<p>
+							Software always felt like a black box to me, and I
+							wanted to make one of those unknown things myself.
+							"Hello World" didn't excite me. My first if/else
+							calculator gave me goosebumps, because it did
+							something with what I typed. That's the spark that
+							led me to games.
+						</p>
+						<p>
+							I've spent a little over three years building games
+							in Unreal Engine 5. I currently work at Tenderizer
+							Games on ARES 2192, a sci-fi racer. I work on its AI
+							and navigation, which covers vehicle AI, car
+							pathfinding, NPC behaviour and a Buddy AI companion.
+							I've also made the space station hub easier to find
+							your way around.
+						</p>
+						<p>
+							If something can be explained with logic, I pick it
+							up quickly. I block mechanics out with basic shapes
+							first and lean on print statements to see what each
+							part is doing. When something breaks, I go back
+							through the logs until I find where it started. My
+							favourite moments are when a thing works on the first
+							try, or when a bug is funny enough to become a
+							feature.
+						</p>
+						<p>
+							I can also make 3D models from references. Colour and
+							visual design are not my strengths.
+						</p>
+						<p>
+							I have a B.Tech in Computer Science and Engineering,
+							specialised in AI and Machine Learning. Outside of
+							work I read manhwa, and I like reading about physics,
+							jet engines and science fiction.
+						</p>
+						<p>
+							<strong>
+								I'm looking for a paid game development role, and
+								I'm open to remote, hybrid or on-site.
+							</strong>
+						</p>
 					</div>
 
-					<div className="about-container">
-						<div className="about-main">
-							<div className="about-right-side">
-								<div className="title about-title">
-									{INFO.about.title}
-								</div>
-
-								<div className="subtitle about-subtitle">
-									{INFO.about.description}
-								</div>
-							</div>
-
-							<div className="about-left-side">
-								<div className="about-image-container">
-									<div className="about-image-wrapper">
-										<img
-											src="/Portfolio/DP.png"
-											alt="about"
-											className="about-image"
-										/>
-									</div>
-								</div>
-
-								<div className="about-socials">
-									<Socials />
-								</div>
-							</div>
-						</div>
-						<div className="about-socials-mobile">
-							<Socials />
-						</div>
-					</div>
-					<div className="page-footer">
-						<Footer />
-					</div>
+					<img
+						className="profile-photo"
+						src="/Portfolio/DP.png"
+						alt="Hafeel Ahmed"
+						width="498"
+						height="497"
+					/>
 				</div>
+
+				<h2 className="section-title">Inventory</h2>
+				<p>What I carry, and the projects where you can see it used.</p>
+				<ul className="inventory">
+					{INFO.about.skills.map(({ name, seenIn }) => (
+						<li key={name} className="slab">
+							<h3>{name}</h3>
+							<p>
+								{seenIn.map((slug, i) => (
+									<React.Fragment key={slug}>
+										{i > 0 && ", "}
+										<Link to={getArticleLink(slug)}>
+											{titleOf(slug)}
+										</Link>
+									</React.Fragment>
+								))}
+							</p>
+						</li>
+					))}
+				</ul>
+
+				<h2 className="section-title">Get in touch</h2>
+				<Socials />
 			</div>
-		</React.Fragment>
+		</Layout>
 	);
 };
 

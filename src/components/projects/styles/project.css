@@ -1,200 +1,101 @@
-@import "../../../data/styles.css";
-
-.project {
-	width: 100%;
-	height: 100%;
-
-	display: flex;
-	flex-direction: column;
-
-	border-radius: 16px;
-	overflow: hidden;
-
-	background: var(--background-color);
-	border: 1px solid rgba(255, 255, 255, 0.08);
-
-	transition:
-		transform 0.3s ease,
-		border-color 0.3s ease,
-		box-shadow 0.3s ease;
+.levels {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 36px 28px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
-.project a {
+.levels-small {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 32px 24px;
+}
+
+.level {
 	display: flex;
 	flex-direction: column;
-
-	width: 100%;
 	height: 100%;
-
-	text-decoration: none;
 	color: inherit;
+	text-decoration: none;
+	transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.project:hover {
-	transform: translateY(-5px);
-	border-color: rgba(255, 255, 255, 0.18);
-	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+/* The slab lifts off the floor, then presses in like a button. */
+.level:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 calc(var(--edge) + 6px) 0 var(--player);
 }
 
-/* =========================
-   PROJECT CARD
-   ========================= */
+.level:focus-visible {
+	box-shadow: 0 var(--edge) 0 var(--player);
+}
 
-.project-card {
-	display: flex;
-	flex-direction: column;
+.level:active {
+	transform: translateY(var(--edge));
+	box-shadow: 0 0 0 var(--player);
+}
 
+.level img {
 	width: 100%;
-	height: 100%;
-}
-
-/* =========================
-   IMAGE
-   ========================= */
-
-.project-image-wrapper {
-	position: relative;
-
-	width: 100%;
-	height: 220px;
-
-	flex-shrink: 0;
-
-	overflow: hidden;
-	background: #111;
-}
-
-.project-image {
-	display: block;
-
-	width: 100%;
-	height: 100%;
-
+	aspect-ratio: 16 / 9;
 	object-fit: cover;
-
-	transition: transform 0.5s ease;
+	background: var(--ink);
 }
 
-.project:hover .project-image {
-	transform: scale(1.04);
-}
-
-/* =========================
-   ENGINE BADGE
-   ========================= */
-
-.project-engine {
-	position: absolute;
-
-	right: 14px;
-	bottom: 14px;
-
-	padding: 6px 10px;
-
-	font-family: var(--secondary-font);
-	font-size: 11px;
-	font-weight: 700;
-
-	color: #fff;
-	background: rgba(0, 0, 0, 0.75);
-
-	border: 1px solid rgba(255, 255, 255, 0.2);
-	border-radius: 6px;
-
-	backdrop-filter: blur(6px);
-}
-
-/* =========================
-   CONTENT
-   ========================= */
-
-.project-info {
+.level-info {
 	display: flex;
 	flex-direction: column;
-
 	flex: 1;
-
-	padding: 18px 20px 20px;
+	padding: 20px 24px 22px;
 }
 
-.project-title {
-	margin-bottom: 6px;
-
-	font-family: var(--secondary-font);
-	font-size: 17px;
-	font-weight: 700;
-
-	color: var(--primary-color);
+.level-info h3 {
+	font-size: 1.5rem;
 }
 
-.project-description {
-	margin-bottom: 8px;
-
-	font-size: 13px;
-	line-height: 1.5;
-
-	color: var(--secondary-color);
+.levels-small .level-info h3 {
+	font-size: 1.25rem;
 }
 
-.project-tech {
-	font-size: 12px;
-	font-weight: 500;
-
-	color: var(--secondary-color);
-	opacity: 0.75;
+.level-info p {
+	margin: 10px 0 0;
+	color: var(--ink-soft);
 }
 
-/* =========================
-   VIEW PROJECT
-   ========================= */
-
-.project-action {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-
+.level-info .level-tech {
 	margin-top: auto;
-
-	padding-top: 18px;
-
-	font-family: var(--secondary-font);
-	font-size: 13px;
+	padding-top: 16px;
+	color: var(--ink);
+	font-family: var(--mono);
+	font-size: 0.8125rem;
 	font-weight: 600;
-
-	color: var(--secondary-color);
-
-	transition: color 0.2s ease;
 }
 
-.project-action-icon {
-	width: 14px;
-	height: 14px;
-
-	transition: transform 0.2s ease;
-}
-
-.project:hover .project-action {
-	color: var(--primary-color);
-}
-
-.project:hover .project-action-icon {
-	transform: translateX(3px);
-}
-
-/* =========================
-   MOBILE
-   ========================= */
-
-@media (max-width: 600px) {
-	.project-image-wrapper {
-		height: 190px;
+/* A last card with no neighbour lies down and fills its row. */
+@media (min-width: 641px) {
+	.levels:not(.levels-small) > li:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
 	}
 
-	.project-info {
-		padding: 16px;
+	.levels:not(.levels-small) > li:last-child:nth-child(odd) .level {
+		flex-direction: row;
 	}
 
-	.project-title {
-		font-size: 16px;
+	.levels:not(.levels-small) > li:last-child:nth-child(odd) img {
+		width: 50%;
+	}
+}
+
+@media (max-width: 900px) {
+	.levels-small {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.levels,
+	.levels-small {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
