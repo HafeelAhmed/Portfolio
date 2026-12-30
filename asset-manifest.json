@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "/Portfolio/static/css/main.3216df68.css",
-    "main.js": "/Portfolio/static/js/main.65191bfd.js",
+    "main.css": "/Portfolio/static/css/main.c576ffe4.css",
+    "main.js": "/Portfolio/static/js/main.7cf1237d.js",
     "static/js/27.0cbef0bc.chunk.js": "/Portfolio/static/js/27.0cbef0bc.chunk.js",
     "static/media/jetbrains-mono-latin-wght-normal.woff2": "/Portfolio/static/media/jetbrains-mono-latin-wght-normal.17e560d4fdcfd6f627bb.woff2",
     "static/media/rubik-latin-wght-normal.woff2": "/Portfolio/static/media/rubik-latin-wght-normal.1cf0035e782283efe4bf.woff2",
     "index.html": "/Portfolio/index.html"
   },
   "entrypoints": [
-    "static/css/main.3216df68.css",
-    "static/js/main.65191bfd.js"
+    "static/css/main.c576ffe4.css",
+    "static/js/main.7cf1237d.js"
   ]
 }
