@@ -289,8 +289,7 @@ export function article_4() {
 						to 1 to 9. Each species was picking a new representative
 						at every replacement. That's fine once per generation, but
 						here it happened hundreds of times in a few thousand
-						ticks. Keeping the representatives fixed held the count at
-						8.
+						ticks. Keeping the representatives fixed, and adjusting the species threshold more gently, held the count at 8.
 					</p>
 
 					<h3>The tricky mazes weren't tricky</h3>

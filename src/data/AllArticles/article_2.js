@@ -90,11 +90,11 @@ export function article_2() {
 						the simulation itself doesn't know it exists. If I want
 						to use the same system inside Unreal, I should be
 						able to drop it in and put Unreal on top instead.
-						I've since done exactly that in{" "}
+						That has since happened in{" "}
 						<Link to={getArticleLink("life-simulator")}>
 							Life Simulator
 						</Link>
-						.
+						, which was built with Claude Code under my direction.
 					</p>
 				</section>
 

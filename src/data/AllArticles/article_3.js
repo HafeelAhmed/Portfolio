@@ -49,7 +49,7 @@ export function article_3() {
 						],
 						[
 							"Result",
-							"A working prototype. Trained creatures reached the 3,000-tick cap on all 8 test seeds. Random ones died out after 2,519 ticks.",
+							"A working prototype. Trained creatures reached the 3,000-tick cap on all 8 test seeds. Random ones died out after 2,519 ticks on average.",
 						],
 					]}
 				/>
@@ -409,8 +409,7 @@ export function article_3() {
 				<section className="article-section">
 					<h2>Results</h2>
 					<p>
-						Tested on 8 seeds the brain had never seen, with a
-						3,000-tick cap:
+						Averages over 8 seeds the brain had never seen, with a 3,000-tick cap:
 					</p>
 					<div className="table-scroll">
 						<table className="article-table">

@@ -110,23 +110,31 @@ export const SensorWheel = () => {
 };
 
 // NEAT: the same brain at three ages. Red marks what each step added.
+// Links no step touches. Together with i1-o0, every input reaches every output.
+const KEPT = [
+	["i0", "o0"],
+	["i0", "o1"],
+	["i1", "o1"],
+	["i2", "o0"],
+	["i2", "o1"],
+];
 const GROWTH = [
 	{
 		label: "Start: inputs wired to outputs",
 		hidden: [],
-		links: [["i0", "o0"], ["i1", "o0"], ["i1", "o1"], ["i2", "o1"]],
+		links: [...KEPT, ["i1", "o0"]],
 		added: [],
 	},
 	{
 		label: "A mutation splits a link with a neuron",
 		hidden: [[70, 48]],
-		links: [["i0", "o0"], ["i1", "o1"], ["i2", "o1"]],
+		links: KEPT,
 		added: [["i1", "h0"], ["h0", "o0"]],
 	},
 	{
 		label: "Another adds a link",
 		hidden: [[70, 48]],
-		links: [["i0", "o0"], ["i1", "o1"], ["i2", "o1"], ["i1", "h0"], ["h0", "o0"]],
+		links: [...KEPT, ["i1", "h0"], ["h0", "o0"]],
 		added: [["i2", "h0"]],
 	},
 ];

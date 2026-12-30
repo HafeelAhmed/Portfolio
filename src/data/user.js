@@ -234,7 +234,7 @@ const INFO = {
 			link: getArticleLink("endless-cube-runner"),
 			type: "Game",
 			overview: [
-				"My first Unity project came from tutorials. I then made my own endless version in Unreal Engine 5. Some obstacles stay put. Others come to you.",
+				"My first Unity project came from tutorials. I then made my own endless version in Unreal Engine 5. Some obstacles stay put. Others move.",
 			],
 		},
 		{

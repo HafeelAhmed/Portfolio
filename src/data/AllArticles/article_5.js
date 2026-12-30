@@ -112,7 +112,7 @@ export function article_5() {
 						their own.
 					</p>
 
-					<Diagram caption="Two separate families. A new hazard starts from the damage base and only adds its own behaviour.">
+					<Diagram caption="Two separate families: things that hurt you, and platforms.">
 						<Split>
 							<Family
 								parent={{
@@ -127,7 +127,7 @@ export function article_5() {
 							<Family
 								parent={{
 									title: "Platform base",
-									text: "Anything that moves under the cube",
+									text: "Shared by the platforms",
 								}}
 								items={[{ title: "Moving platforms" }]}
 							/>
@@ -135,8 +135,7 @@ export function article_5() {
 					</Diagram>
 
 					<p>
-						Timing lives in config values, so a platform or a laser
-						can be retuned without rewiring its Blueprint.
+						Timing is set through config values.
 					</p>
 
 					<h3>What a laser does</h3>
@@ -182,10 +181,7 @@ export function article_5() {
 
 					<h3>Lifts pushed the player into the void</h3>
 					<p>
-						A lift coming down on the player didn't stop. It shoved
-						the cube straight out of the level. Now a lift checks for
-						a movable object below it and waits until the space is
-						clear.
+						Lifts didn't care who was underneath, and pushed the player into the void. Now a lift stops when it detects a movable object below it, and continues once the space is clear.
 					</p>
 
 					<Diagram caption="The lift waits for you instead of posting you through the floor.">
@@ -206,7 +202,6 @@ export function article_5() {
 									tone: "good",
 								},
 							]}
-							loop="Checked for as long as the lift is moving."
 						/>
 					</Diagram>
 				</section>
