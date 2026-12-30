@@ -1,5 +1,7 @@
 import React from "react";
 
+import Clip from "../../components/common/clip";
+
 export function article_1() {
 	return {
 		slug: "ares2192",
@@ -40,14 +42,9 @@ export function article_1() {
 				</div>
 
 				<figure className="article-figure article-figure-large">
-					<video
+					<Clip
 						src="/Portfolio/videos/ares-demo.mp4"
 						poster="/Portfolio/images/Ares/AresThumbnail.jpg"
-						autoPlay
-						muted
-						loop
-						playsInline
-						controls
 					/>
 				</figure>
 
@@ -129,24 +126,28 @@ export function article_1() {
 				<div className="article-image-grid">
 					<figure>
 						<img
+							loading="lazy"
 							src="/Portfolio/images/Ares/ares-A.jpg"
 							alt="Racing gameplay"
 						/>
 					</figure>
 					<figure>
 						<img
+							loading="lazy"
 							src="/Portfolio/images/Ares/ares-B.jpg"
 							alt="Overtaking an AI car"
 						/>
 					</figure>
 					<figure>
 						<img
+							loading="lazy"
 							src="/Portfolio/images/Ares/ares-C.jpg"
 							alt="Track by the water"
 						/>
 					</figure>
 					<figure>
 						<img
+							loading="lazy"
 							src="/Portfolio/images/Ares/aresGameplay1.jpg"
 							alt="AI cars on track"
 						/>
@@ -174,6 +175,7 @@ export function article_1() {
 				<div className="article-image-grid">
 					<figure>
 						<img
+							loading="lazy"
 							src="/Portfolio/images/Ares/aresGameplaySpace1.jpg"
 							alt="Space station"
 						/>
@@ -181,6 +183,7 @@ export function article_1() {
 					</figure>
 					<figure>
 						<img
+							loading="lazy"
 							src="/Portfolio/images/Ares/mall.jpg"
 							alt="Station mall area"
 						/>
@@ -188,6 +191,7 @@ export function article_1() {
 					</figure>
 					<figure>
 						<img
+							loading="lazy"
 							src="/Portfolio/images/Ares/ares-F.jpg"
 							alt="Station interior"
 						/>
@@ -195,6 +199,7 @@ export function article_1() {
 					</figure>
 					<figure>
 						<img
+							loading="lazy"
 							src="/Portfolio/images/Ares/aresGameplaySpace2.jpg"
 							alt="Space station exterior"
 						/>
@@ -215,24 +220,28 @@ export function article_1() {
 				<div className="article-image-grid">
 					<figure>
 						<img
+							loading="lazy"
 							src="/Portfolio/images/Ares/ares-H.jpg"
 							alt="Snowy section of track"
 						/>
 					</figure>
 					<figure>
 						<img
+							loading="lazy"
 							src="/Portfolio/images/Ares/ares-J.jpg"
 							alt="Tunnel section"
 						/>
 					</figure>
 					<figure>
 						<img
+							loading="lazy"
 							src="/Portfolio/images/Ares/ares-E.jpg"
 							alt="Mars terrain"
 						/>
 					</figure>
 					<figure>
 						<img
+							loading="lazy"
 							src="/Portfolio/images/Ares/thumbnail2.jpg"
 							alt="Racing on Mars"
 						/>

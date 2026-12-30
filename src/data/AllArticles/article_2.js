@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 import { getArticleLink } from "../links";
+import Clip from "../../components/common/clip";
 
 export function article_2() {
 	return {
@@ -41,14 +42,9 @@ export function article_2() {
 				</div>
 
 				<figure className="article-figure article-figure-large">
-					<video
+					<Clip
 						src="/Portfolio/videos/grid-evolution.mp4"
 						poster="/Portfolio/images/grid-evolution/trained.jpg"
-						autoPlay
-						muted
-						loop
-						playsInline
-						controls
 					/>
 					<figcaption>
 						A trained population (generation 877) running from
@@ -160,6 +156,7 @@ export function article_2() {
 				<div className="article-image-grid">
 					<figure>
 						<img
+							loading="lazy"
 							src="/Portfolio/images/grid-evolution/random-start.jpg"
 							alt="Episode 1 with random brains"
 						/>
@@ -170,6 +167,7 @@ export function article_2() {
 					</figure>
 					<figure>
 						<img
+							loading="lazy"
 							src="/Portfolio/images/grid-evolution/trained.jpg"
 							alt="Trained population after 1,650 ticks"
 						/>
@@ -369,6 +367,7 @@ export function article_2() {
 
 				<figure className="article-figure">
 					<img
+						loading="lazy"
 						src="/Portfolio/images/grid-evolution/combat.jpg"
 						alt="Combat between Lives and Destroyers"
 					/>
@@ -443,6 +442,7 @@ export function article_2() {
 
 				<figure className="article-figure">
 					<img
+						loading="lazy"
 						src="/Portfolio/images/grid-evolution/inspector.jpg"
 						alt="Inspecting a single Life"
 					/>
