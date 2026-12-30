@@ -38,6 +38,12 @@ test.each(["life-simulator", "neat-creatures"])(
 	},
 );
 
+test("Grid Evolution credits AI", () => {
+	expect(textAt("/Portfolio/article/grid-evolution")).toContain(
+		"AI wrote the code, working under my direction",
+	);
+});
+
 test("Part of You credits its studio", () => {
 	expect(textAt("/Portfolio/article/part-of-you")).toContain(
 		"Game, art and screenshots by Team Sometimes Y",

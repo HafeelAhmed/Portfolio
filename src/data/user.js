@@ -41,6 +41,7 @@ const INFO = {
 		skills: [
 			{ name: "Unreal Engine 5", seenIn: ["momentum-cube", "ares2192"] },
 			{ name: "Blueprints", seenIn: ["momentum-cube", "dragon-scout"] },
+			{ name: "C++ in Unreal Engine", seenIn: ["ares2192"] },
 			{ name: "Puzzle mechanics", seenIn: ["momentum-cube"] },
 			{ name: "Behavior Trees", seenIn: ["dragon-scout"] },
 			{ name: "AI Perception", seenIn: ["dragon-scout"] },
@@ -114,7 +115,7 @@ const INFO = {
 			slug: "grid-evolution",
 			title: "Grid Evolution",
 			description:
-				"Artificial-life simulation in C++17 and raylib. Small neural networks learn to forage and survive through mutation and selection.",
+				"Artificial-life simulation in C++17 and raylib. Small neural networks learn to forage and survive through mutation and selection. My concept and direction, with the code written by AI.",
 			tech: "C++17 • raylib • OpenCL",
 			engine: "C++",
 			image: "/Portfolio/images/grid-evolution/trained.jpg",

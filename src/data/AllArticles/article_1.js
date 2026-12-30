@@ -11,7 +11,7 @@ export function article_1() {
 		title: "ARES 2192",
 
 		description:
-			"Sci-fi racer built in Unreal Engine 5, with a space station hub and races on a terraformed Mars. I work on its vehicle AI, NPCs, Buddy AI and navigation.",
+			"Sci-fi racer built in Unreal Engine 5, with a space station hub and races on a terraformed Mars. I worked on its vehicle AI, NPCs, Buddy AI and navigation.",
 
 		keywords: [
 			"ARES 2192",
@@ -29,9 +29,9 @@ export function article_1() {
 					<p className="article-lead">
 						ARES 2192 is a sci-fi racing game. Between races you
 						live on a space station, and the races themselves
-						happen on a terraformed Mars. I've been on the team
-						since an early stage of the demo, working mainly on AI
-						and navigation.
+						happen on a terraformed Mars. I joined the team at
+						an early stage of the demo and worked mainly on AI and
+						navigation.
 					</p>
 
 					<div className="project-tech-stack">
@@ -71,7 +71,7 @@ export function article_1() {
 				</div>
 
 				<section className="article-section">
-					<h2>What I work on</h2>
+					<h2>What I worked on</h2>
 
 					<div className="feature-list">
 						<div className="feature-item">
@@ -113,9 +113,9 @@ export function article_1() {
 							<div>
 								<h3>Buddy AI</h3>
 								<p>
-									A companion system, still in
-									development. Right now it covers
-									cosmetic behaviour; interactions come
+									A companion system, which was still in
+									development. It covered cosmetic
+									behaviour; interactions were to come
 									next.
 								</p>
 							</div>
@@ -207,13 +207,13 @@ export function article_1() {
 				</div>
 
 				<section className="article-section">
-					<h2>Working on a game that is still changing</h2>
+					<h2>Working on a game that was still changing</h2>
 
 					<p>
-						The design is still moving, so I try to build systems
-						that can be extended later without a rewrite. My
-						changes go into the demo and are tested internally,
-						and the feedback goes into the next pass.
+						The design was still moving, so I tried to build systems
+						that could be extended later without a rewrite. My
+						changes went into the demo and were tested internally,
+						and the feedback went into the next pass.
 					</p>
 				</section>
 
@@ -267,18 +267,7 @@ export function article_1() {
 							<span className="project-link-arrow">↗</span>
 						</a>
 
-						<a
-							href="https://lnkd.in/p/g54tScv6"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="project-link"
-						>
-							<span className="project-link-text">
-								LinkedIn post
-							</span>
-							<span className="project-link-arrow">↗</span>
-						</a>
-					</div>
+						</div>
 				</section>
 			</div>
 		),

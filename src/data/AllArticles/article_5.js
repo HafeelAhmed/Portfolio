@@ -38,7 +38,7 @@ export function article_5() {
 						],
 						[
 							"My role",
-							"I built the mechanics: lasers, platforms and switches. A friend did the levels and the set dressing.",
+							"I made it together with a friend.",
 						],
 						["Tools", "Unreal Engine 5, entirely in Blueprints."],
 						[

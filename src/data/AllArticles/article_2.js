@@ -13,7 +13,7 @@ export function article_2() {
 		title: "Grid Evolution",
 
 		description:
-			"An artificial-life simulation in C++17 and raylib. Small neural networks learn to forage, fight and survive through mutation and selection, with an optional OpenCL GPU backend.",
+			"An artificial-life simulation in C++17 and raylib. Small neural networks learn to forage, fight and survive through mutation and selection, with an optional OpenCL GPU backend. My concept and direction, with the code written by AI.",
 
 		keywords: [
 			"C++17",
@@ -52,6 +52,11 @@ export function article_2() {
 						orange diamonds are Destroyers.
 					</figcaption>
 				</figure>
+
+				<p className="article-note">
+					The idea and the direction are mine. AI wrote the code,
+					working under my direction.
+				</p>
 
 				<div className="project-info-grid">
 					<div className="project-info-card">
@@ -184,7 +189,7 @@ export function article_2() {
 					<p>
 						Gradient based reinforcement learning relies on a differentiable environment and training process. 
 						The neuroevolutionary approach only requires an end-of-life score. 
-						This allowed me to design, and even code, both the neural network and the forward pass from first principles, 
+						That made it possible to build both the neural network and the forward pass from first principles,
 						without using any ML libraries.
 
 					</p>
@@ -221,8 +226,8 @@ export function article_2() {
 									archetype is a plain struct in a dense
 									vector, and behaviour lives in systems that
 									run in a fixed order each tick. The data
-									stays cache friendly, and I can test each
-									rule on a small world built by hand.
+									stays cache friendly, and each rule can be
+									tested on a small, purpose-built world.
 								</p>
 							</div>
 						</div>
@@ -248,7 +253,7 @@ export function article_2() {
 								<h3>No exceptions</h3>
 								<p>
 									Unreal builds with exceptions disabled, so
-									I did the same here. Anything that can fail
+									this project does the same. Anything that can fail
 									(config parsing, model files, OpenCL)
 									returns a <code>[[nodiscard]]</code>{" "}
 									<code>Result&lt;T&gt;</code>, so ignoring
@@ -262,8 +267,8 @@ export function article_2() {
 							<div>
 								<h3>Deterministic runs</h3>
 								<p>
-									I wrote my own PCG32 random generator and
-									distributions, because the standard
+									The project has its own PCG32 random
+									generator and distributions, because the standard
 									library's distributions can differ between
 									compilers. The same seed and config always
 									replay the same run, and there are tests
@@ -298,8 +303,8 @@ export function article_2() {
 					</p>
 
 					<p>
-						The first problem was the number of actions. I
-						started with 13 actions (wait, plus move, attack and eat in each
+						The first problem was the number of actions. The
+						first version had 13 actions (wait, plus move, attack and eat in each
 						direction). Cutting it to 7 by making attack and eat
 						non-directional took the best fitness from 1,094 after
 						1,500 episodes to 3,150 after 1,000.
@@ -310,16 +315,15 @@ export function article_2() {
 						strength of 0.3, the saved "best" brain did
 						no better than random ones on new seeds. The
 						first-layer weights were around 0.09, so every
-						mutation scrambled the network. I swept 12 settings
-						and settled on 0.05.
+						mutation scrambled the network. A sweep of 12 settings
+						pointed to 0.05.
 					</p>
 
 					<p>
 						The last problem was Lives that just stood still. A
 						fitness penalty for waiting stopped them wiggling back
-						and forth, but they still idled 82 to 97% of the time. I
-						wrote a diagnostic that logged every action, and it
-						showed most "idle" ticks were actually failed actions:
+						and forth, but they still idled 82 to 97% of the time. A
+						diagnostic that logged every action showed that most "idle" ticks were actually failed actions:
 						walking into a wall, or into food, which blocked
 						movement like a wall. Three changes fixed it: walking
 						into food now eats it, idling costs real energy, and
@@ -393,7 +397,7 @@ export function article_2() {
 					<p>
 						The first GPU version was slower than the CPU at every
 						size: 7 ticks/s against 15 at 8,000 Lives. Because
-						Lives are born and die every tick, I was re-uploading
+						Lives are born and die every tick, it was re-uploading
 						every genome every tick. The fix was a slot cache on
 						the GPU: each genome gets a stable ID, only new ones
 						are uploaded, and each tick only the slot indices are
