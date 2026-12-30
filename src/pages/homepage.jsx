@@ -49,7 +49,7 @@ const Homepage = () => {
 				<h2 className="section-title">Start with these</h2>
 				<AllProjects slugs={INFO.homepage.featured} />
 
-				<h2 className="section-title">Where I work</h2>
+				<h2 className="section-title">Where I've worked</h2>
 				<div className="job slab">
 					<img
 						src="/Portfolio/TenderizerGames.jpg"
@@ -60,7 +60,7 @@ const Homepage = () => {
 					/>
 					<div>
 						<h3>Tenderizer Games</h3>
-						<p>Game Developer, 2026 to present</p>
+						<p>Game Developer, until September 2026</p>
 					</div>
 				</div>
 			</div>

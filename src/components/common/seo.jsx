@@ -75,7 +75,6 @@ export const personJsonLd = {
 	jobTitle: "Gameplay Programmer",
 	url: `${SITE_URL}/`,
 	image: absoluteAsset("/Portfolio/DP.png"),
-	worksFor: { "@type": "Organization", name: "Tenderizer Games" },
 	address: {
 		"@type": "PostalAddress",
 		addressLocality: "Dubai",

@@ -23,7 +23,7 @@ const INFO = {
 		title: "Hafeel Ahmed",
 		tagline: "I build gameplay mechanics in Unreal Engine 5.",
 		description:
-			"Right now I'm at Tenderizer Games, working on AI and navigation for ARES 2192. I'm based in Dubai, UAE.",
+			"I'm based in Dubai, UAE. Until September 2026 I was at Tenderizer Games, working on AI and navigation for ARES 2192.",
 		// Projects shown on the homepage, in this order.
 		featured: [
 			"ares2192",
@@ -73,7 +73,7 @@ const INFO = {
 			slug: "ares2192",
 			title: "ARES 2192",
 			description:
-				"Sci-fi racer with a space station hub and races on a terraformed Mars. I work on its vehicle AI, NPCs and navigation.",
+				"Sci-fi racer with a space station hub and races on a terraformed Mars. I worked on its vehicle AI, NPCs and navigation.",
 			tech: "Unreal Engine 5 • C++ • Blueprints",
 			engine: "UE5",
 			image: "/Portfolio/images/Ares/AresThumbnail.jpg",

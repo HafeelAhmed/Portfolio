@@ -7,7 +7,7 @@ const SEO = [
 		// Empty title: the homepage uses INFO.main.title as is.
 		title: "",
 		description:
-			"Hafeel Ahmed is a gameplay programmer and Unreal Engine 5 developer based in Dubai, UAE. He is currently working on AI and navigation for ARES 2192 at Tenderizer Games.",
+			"Hafeel Ahmed is a gameplay programmer and Unreal Engine 5 developer based in Dubai, UAE. He previously worked on AI and navigation for ARES 2192 at Tenderizer Games.",
 		keywords: [
 			"Hafeel Ahmed",
 			"Gameplay Programmer",
