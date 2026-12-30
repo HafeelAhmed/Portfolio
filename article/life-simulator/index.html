@@ -1,1 +1,757 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/Portfolio/favicon.ico"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>Life Simulator | Hafeel Ahmed</title><script defer="defer" src="/Portfolio/static/js/main.973b3ddf.js"></script><link href="/Portfolio/static/css/main.11634f23.css" rel="stylesheet"><link rel="canonical" href="https://hafeelahmed.github.io/Portfolio/article/life-simulator/" data-react-helmet="true"><meta name="description" content="My Grid Evolution simulation running inside Unreal Engine 5.8: the same evolved neural-network creatures, now with smooth continuous movement, a 3D top-down view and a live inspector." data-react-helmet="true"><meta name="keywords" content="Unreal Engine 5, C++20, Neuroevolution, Artificial life, Instanced Static Meshes, Enhanced Input" data-react-helmet="true"><meta property="og:type" content="article" data-react-helmet="true"><meta property="og:site_name" content="Hafeel Ahmed" data-react-helmet="true"><meta property="og:title" content="Life Simulator | Hafeel Ahmed" data-react-helmet="true"><meta property="og:description" content="My Grid Evolution simulation running inside Unreal Engine 5.8: the same evolved neural-network creatures, now with smooth continuous movement, a 3D top-down view and a live inspector." data-react-helmet="true"><meta property="og:url" content="https://hafeelahmed.github.io/Portfolio/article/life-simulator/" data-react-helmet="true"><meta property="og:image" content="https://hafeelahmed.github.io/Portfolio/images/life-simulator/start.jpg" data-react-helmet="true"><meta name="twitter:card" content="summary_large_image" data-react-helmet="true"><meta name="twitter:title" content="Life Simulator | Hafeel Ahmed" data-react-helmet="true"><meta name="twitter:description" content="My Grid Evolution simulation running inside Unreal Engine 5.8: the same evolved neural-network creatures, now with smooth continuous movement, a 3D top-down view and a live inspector." data-react-helmet="true"><meta name="twitter:image" content="https://hafeelahmed.github.io/Portfolio/images/life-simulator/start.jpg" data-react-helmet="true"></head><body><div id="root"><div class="App"><div class="page-content"><div class="nav-container"><nav class="navbar"><div class="nav-background"><ul class="nav-list"><li class="nav-item"><a href="/Portfolio">Home</a></li><li class="nav-item"><a href="/Portfolio/about">About</a></li><li class="nav-item"><a href="/Portfolio/projects">Projects</a></li><li class="nav-item"><a href="/Portfolio/contact">Contact</a></li></ul></div></nav></div><div class="content-wrapper"><div class="read-article-logo-container"><div class="read-article-logo"><a href="/Portfolio"><img src="/Portfolio/logo.png" alt="logo" class="logo" width="46"></a></div></div><div class="read-article-container"><div class="read-article-back"><img src="/Portfolio/back-button.png" alt="Back" class="read-article-back-button"></div><div class="read-article-wrapper"><div class="read-article-date-container"><div class="read-article-date">Personal project · Unreal Engine 5</div></div><div class="title read-article-title">Life Simulator</div><div class="read-article-body"><div class="article-content"><div class="article-intro"><p class="article-lead">When I built <a href="/Portfolio/article/grid-evolution">Grid Evolution</a>, I kept the simulation independent of the renderer so I could use it in Unreal one day. This project does that. The same creatures, brains and evolution run inside Unreal Engine 5.8, and the grid is replaced by smooth, continuous movement.</p><div class="project-tech-stack"><span class="tech-badge">Unreal Engine 5.8</span><span class="tech-badge">C++20</span><span class="tech-badge">Enhanced Input</span><span class="tech-badge">Instanced Static Meshes</span><span class="tech-badge">CMake</span></div></div><p class="article-note">This Unreal project is still a prototype. I added it to my portfolio to show what I'm working on right now. If you can still read this note, I'm still improving it and adding new things to it.</p><figure class="article-figure article-figure-large"><video src="/Portfolio/videos/life-simulator.mp4" poster="/Portfolio/images/life-simulator/start.jpg" autoplay="" loop="" playsinline="" controls=""></video><figcaption>A trained population at 20 ticks per second, then the camera following the fittest creature. The dotted circle and spokes are what its brain can see.</figcaption></figure><div class="project-info-grid"><div class="project-info-card"><span>Engine</span><strong>Unreal Engine 5.8</strong></div><div class="project-info-card"><span>Language</span><strong>C++20</strong></div><div class="project-info-card"><span>Brain</span><strong>44-16-16-4 network</strong></div><div class="project-info-card"><span>Tests</span><strong>52 unit tests</strong></div></div><section class="article-section"><h2>Why I made it</h2><p>In Grid Evolution the simulation never touches the renderer, and raylib only draws it. I wanted to check that this held up with a different engine on top, so I moved the simulation core into Unreal and let Unreal handle the drawing, input, camera and UI.</p><p>I also wanted the creatures to move more naturally. On a grid they jump one cell at a time. Here they steer with a heading and speed, have inertia, push each other aside, and glide smoothly at any frame rate.</p></section><section class="article-section"><h2>From a grid to continuous space</h2><p>Most of the core carried over unchanged: the random number generator, the network and forward pass, evolution, the best-brain tracking, the energy economy, the fitness formula, episodes and the brain file format. What had to change was everything that assumed cells.</p><table class="article-table"><thead><tr><th></th><th>Grid Evolution</th><th>Life Simulator</th></tr></thead><tbody><tr><td>Space</td><td>Cells, one entity each</td><td>Float positions, discs that push apart</td></tr><tr><td>Neighbour lookup</td><td>Occupancy grid</td><td>2 m spatial hash</td></tr><tr><td>Senses</td><td>5×5 cells, 123 inputs</td><td>8 sectors around the body, 44 inputs</td></tr><tr><td>Brain outputs</td><td>Pick 1 of 7 actions</td><td>Turn, throttle, attack, consume</td></tr><tr><td>Per tick</td><td>One action</td><td>Move, eat on contact and attack together</td></tr><tr><td>Attacking</td><td>Any adjacent cell</td><td>Within a 120° cone in front</td></tr></tbody></table><p>A 5×5 cell view means nothing without cells, so each creature now sees the world as 8 pie slices around its body. Each slice reports how close the nearest food, creature, Destroyer and wall are, and how much energy the nearest body has. This maps well to steering, since "food in my front-left slice" easily becomes "turn left a little". Because the network shape changed, the old grid brains can't be loaded, so I trained new ones.</p></section><section class="article-section"><h2>Making movement cost energy</h2><p>With the original energy numbers, continuous movement made life too easy. A creature gliding at full speed sweeps a lot of ground and eats on contact, so even random brains survived to the 5,000 tick cap on 4 of 5 seeds. In the grid version they died out after about 386 ticks. With no pressure to survive, evolution has nothing to select for.</p><p>To fix this, moving now costs 0.5 energy per metre. Random brains die out again, and trained ones keep going. Tested on 8 seeds the brain had never seen, with a 3,000 tick cap:</p><table class="article-table"><thead><tr><th>Brains</th><th>Ticks until all die</th><th>Food eaten</th><th>Time idle</th></tr></thead><tbody><tr><td>Random</td><td>2,519</td><td>2,219</td><td>20.2%</td></tr><tr><td>Trained</td><td>3,000 (the cap, every seed)</td><td>3,780</td><td>0.2%</td></tr></tbody></table></section><section class="article-section"><h2>Trained creatures hunt the Destroyers</h2><p>The fitness function pays a big bonus for killing a Destroyer, and in continuous space a group of creatures can surround one while it stands still to attack, and chip away at it from several sides. The trained population now goes after the Destroyers on purpose. In the run below, 8 of the 9 were gone within 400 ticks.</p></section><div class="article-image-grid"><figure><img src="/Portfolio/images/life-simulator/start.jpg" alt="Tick 102 with 8 Destroyers"><figcaption>Tick 102, with 8 Destroyers (orange diamonds) left.</figcaption></figure><figure><img src="/Portfolio/images/life-simulator/overview.jpg" alt="Tick 390 with 1 Destroyer left"><figcaption>Tick 390, with only 1 left.</figcaption></figure></div><section class="article-section"><h2>The Unreal side</h2><p>The simulation core never includes an Unreal header. It's compiled into the game module, and the same source files also build a standalone trainer and test runner with CMake. One actor, <code>ALifeSimManager</code>, owns the simulation, and it is the only place where simulation types are converted to Unreal types.</p><div class="feature-list"><div class="feature-item"><span class="feature-number">01</span><div><h3>Fixed timestep with interpolation</h3><p>The simulation runs in whole ticks at a chosen speed (1 to 640 ticks per second, or max), with a 12 ms budget per frame so it can't stall the game. Each body's pose is interpolated between the last two ticks, so movement stays smooth at 60 fps even at 5 ticks per second.</p></div></div><div class="feature-item"><span class="feature-number">02</span><div><h3>Instanced rendering</h3><p>Everything is drawn with Instanced Static Mesh components and one material that reads colour and glow from per-instance custom data. Instances are never removed, only hidden and reused, and each component gets one batched transform update per frame.</p></div></div><div class="feature-item"><span class="feature-number">03</span><div><h3>Input and HUD in code</h3><p>All Enhanced Input actions and the mapping context are created in C++, so there are no input assets to maintain. The HUD shows world stats, a best-fitness-per-episode chart and an inspector for the selected creature, including its live brain output.</p></div></div></div></section><figure class="article-figure"><img src="/Portfolio/images/life-simulator/follow.jpg" alt="Following the fittest creature with the inspector open"><figcaption>Following the fittest creature. The inspector shows its generation, energy, kills and "Brain says": the network's live turn and throttle values.</figcaption></figure><section class="article-section"><h2>Problems along the way</h2><p>The first problem was name clashes. Unreal has globals like <code>GWarn</code> and <code>GEngine</code>, so a file-local constant with a similar name became an ambiguous symbol. Several simulation files also use helpers with the same name in anonymous namespaces, which collide in Unreal's unity builds, so I turned unity builds off for this module.</p><p>The colours also looked washed out, because auto-exposure brightened the mostly dark arena, so I set a fixed manual exposure on the camera. The energy colour (blue when full, red when starving) looked pink in the middle, because blending in HSV passes through magenta, so I switched to a plain RGB blend.</p></section><section class="article-section article-section-last"><h2>Training</h2><p>The headless trainer runs the exact same simulation code at about 11,500 ticks per second on one CPU core. The brain the game loads at startup took 400 episodes, about 70 seconds. Inside the game you can also turn the speed to max and watch evolution happen, at about 7,000 ticks per second with everything still being drawn.</p></section><figure class="article-figure"><img src="/Portfolio/images/life-simulator/training.jpg" alt="Running at max speed after 124 episodes"><figcaption>At max speed the game ran 124 episodes and over 600,000 ticks in about a minute and a half. The chart on the right shows the best fitness of each episode.</figcaption></figure></div></div></div></div><div class="page-footer"><div class="footer"><div class="footer-links"><ul class="footer-nav-link-list"><li class="footer-nav-link-item"><a href="/Portfolio">Home</a></li><li class="footer-nav-link-item"><a href="/Portfolio/about">About</a></li><li class="footer-nav-link-item"><a href="/Portfolio/projects">Projects</a></li><li class="footer-nav-link-item"><a href="/Portfolio/contact">Contact</a></li></ul></div><div class="footer-credits"><div class="footer-credits-text">© 2026 Hafeel Ahmed · Thanjavur, India</div></div></div></div></div></div></div></div></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style type="text/css">:root, :host {
+  --fa-font-solid: normal 900 1em/1 "Font Awesome 6 Solid";
+  --fa-font-regular: normal 400 1em/1 "Font Awesome 6 Regular";
+  --fa-font-light: normal 300 1em/1 "Font Awesome 6 Light";
+  --fa-font-thin: normal 100 1em/1 "Font Awesome 6 Thin";
+  --fa-font-duotone: normal 900 1em/1 "Font Awesome 6 Duotone";
+  --fa-font-sharp-solid: normal 900 1em/1 "Font Awesome 6 Sharp";
+  --fa-font-sharp-regular: normal 400 1em/1 "Font Awesome 6 Sharp";
+  --fa-font-sharp-light: normal 300 1em/1 "Font Awesome 6 Sharp";
+  --fa-font-brands: normal 400 1em/1 "Font Awesome 6 Brands";
+}
+
+svg:not(:root).svg-inline--fa, svg:not(:host).svg-inline--fa {
+  overflow: visible;
+  box-sizing: content-box;
+}
+
+.svg-inline--fa {
+  display: var(--fa-display, inline-block);
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+}
+.svg-inline--fa.fa-2xs {
+  vertical-align: 0.1em;
+}
+.svg-inline--fa.fa-xs {
+  vertical-align: 0em;
+}
+.svg-inline--fa.fa-sm {
+  vertical-align: -0.0714285705em;
+}
+.svg-inline--fa.fa-lg {
+  vertical-align: -0.2em;
+}
+.svg-inline--fa.fa-xl {
+  vertical-align: -0.25em;
+}
+.svg-inline--fa.fa-2xl {
+  vertical-align: -0.3125em;
+}
+.svg-inline--fa.fa-pull-left {
+  margin-right: var(--fa-pull-margin, 0.3em);
+  width: auto;
+}
+.svg-inline--fa.fa-pull-right {
+  margin-left: var(--fa-pull-margin, 0.3em);
+  width: auto;
+}
+.svg-inline--fa.fa-li {
+  width: var(--fa-li-width, 2em);
+  top: 0.25em;
+}
+.svg-inline--fa.fa-fw {
+  width: var(--fa-fw-width, 1.25em);
+}
+
+.fa-layers svg.svg-inline--fa {
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.fa-layers-counter, .fa-layers-text {
+  display: inline-block;
+  position: absolute;
+  text-align: center;
+}
+
+.fa-layers {
+  display: inline-block;
+  height: 1em;
+  position: relative;
+  text-align: center;
+  vertical-align: -0.125em;
+  width: 1em;
+}
+.fa-layers svg.svg-inline--fa {
+  -webkit-transform-origin: center center;
+          transform-origin: center center;
+}
+
+.fa-layers-text {
+  left: 50%;
+  top: 50%;
+  -webkit-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
+  -webkit-transform-origin: center center;
+          transform-origin: center center;
+}
+
+.fa-layers-counter {
+  background-color: var(--fa-counter-background-color, #ff253a);
+  border-radius: var(--fa-counter-border-radius, 1em);
+  box-sizing: border-box;
+  color: var(--fa-inverse, #fff);
+  line-height: var(--fa-counter-line-height, 1);
+  max-width: var(--fa-counter-max-width, 5em);
+  min-width: var(--fa-counter-min-width, 1.5em);
+  overflow: hidden;
+  padding: var(--fa-counter-padding, 0.25em 0.5em);
+  right: var(--fa-right, 0);
+  text-overflow: ellipsis;
+  top: var(--fa-top, 0);
+  -webkit-transform: scale(var(--fa-counter-scale, 0.25));
+          transform: scale(var(--fa-counter-scale, 0.25));
+  -webkit-transform-origin: top right;
+          transform-origin: top right;
+}
+
+.fa-layers-bottom-right {
+  bottom: var(--fa-bottom, 0);
+  right: var(--fa-right, 0);
+  top: auto;
+  -webkit-transform: scale(var(--fa-layers-scale, 0.25));
+          transform: scale(var(--fa-layers-scale, 0.25));
+  -webkit-transform-origin: bottom right;
+          transform-origin: bottom right;
+}
+
+.fa-layers-bottom-left {
+  bottom: var(--fa-bottom, 0);
+  left: var(--fa-left, 0);
+  right: auto;
+  top: auto;
+  -webkit-transform: scale(var(--fa-layers-scale, 0.25));
+          transform: scale(var(--fa-layers-scale, 0.25));
+  -webkit-transform-origin: bottom left;
+          transform-origin: bottom left;
+}
+
+.fa-layers-top-right {
+  top: var(--fa-top, 0);
+  right: var(--fa-right, 0);
+  -webkit-transform: scale(var(--fa-layers-scale, 0.25));
+          transform: scale(var(--fa-layers-scale, 0.25));
+  -webkit-transform-origin: top right;
+          transform-origin: top right;
+}
+
+.fa-layers-top-left {
+  left: var(--fa-left, 0);
+  right: auto;
+  top: var(--fa-top, 0);
+  -webkit-transform: scale(var(--fa-layers-scale, 0.25));
+          transform: scale(var(--fa-layers-scale, 0.25));
+  -webkit-transform-origin: top left;
+          transform-origin: top left;
+}
+
+.fa-1x {
+  font-size: 1em;
+}
+
+.fa-2x {
+  font-size: 2em;
+}
+
+.fa-3x {
+  font-size: 3em;
+}
+
+.fa-4x {
+  font-size: 4em;
+}
+
+.fa-5x {
+  font-size: 5em;
+}
+
+.fa-6x {
+  font-size: 6em;
+}
+
+.fa-7x {
+  font-size: 7em;
+}
+
+.fa-8x {
+  font-size: 8em;
+}
+
+.fa-9x {
+  font-size: 9em;
+}
+
+.fa-10x {
+  font-size: 10em;
+}
+
+.fa-2xs {
+  font-size: 0.625em;
+  line-height: 0.1em;
+  vertical-align: 0.225em;
+}
+
+.fa-xs {
+  font-size: 0.75em;
+  line-height: 0.0833333337em;
+  vertical-align: 0.125em;
+}
+
+.fa-sm {
+  font-size: 0.875em;
+  line-height: 0.0714285718em;
+  vertical-align: 0.0535714295em;
+}
+
+.fa-lg {
+  font-size: 1.25em;
+  line-height: 0.05em;
+  vertical-align: -0.075em;
+}
+
+.fa-xl {
+  font-size: 1.5em;
+  line-height: 0.0416666682em;
+  vertical-align: -0.125em;
+}
+
+.fa-2xl {
+  font-size: 2em;
+  line-height: 0.03125em;
+  vertical-align: -0.1875em;
+}
+
+.fa-fw {
+  text-align: center;
+  width: 1.25em;
+}
+
+.fa-ul {
+  list-style-type: none;
+  margin-left: var(--fa-li-margin, 2.5em);
+  padding-left: 0;
+}
+.fa-ul > li {
+  position: relative;
+}
+
+.fa-li {
+  left: calc(var(--fa-li-width, 2em) * -1);
+  position: absolute;
+  text-align: center;
+  width: var(--fa-li-width, 2em);
+  line-height: inherit;
+}
+
+.fa-border {
+  border-color: var(--fa-border-color, #eee);
+  border-radius: var(--fa-border-radius, 0.1em);
+  border-style: var(--fa-border-style, solid);
+  border-width: var(--fa-border-width, 0.08em);
+  padding: var(--fa-border-padding, 0.2em 0.25em 0.15em);
+}
+
+.fa-pull-left {
+  float: left;
+  margin-right: var(--fa-pull-margin, 0.3em);
+}
+
+.fa-pull-right {
+  float: right;
+  margin-left: var(--fa-pull-margin, 0.3em);
+}
+
+.fa-beat {
+  -webkit-animation-name: fa-beat;
+          animation-name: fa-beat;
+  -webkit-animation-delay: var(--fa-animation-delay, 0s);
+          animation-delay: var(--fa-animation-delay, 0s);
+  -webkit-animation-direction: var(--fa-animation-direction, normal);
+          animation-direction: var(--fa-animation-direction, normal);
+  -webkit-animation-duration: var(--fa-animation-duration, 1s);
+          animation-duration: var(--fa-animation-duration, 1s);
+  -webkit-animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+          animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  -webkit-animation-timing-function: var(--fa-animation-timing, ease-in-out);
+          animation-timing-function: var(--fa-animation-timing, ease-in-out);
+}
+
+.fa-bounce {
+  -webkit-animation-name: fa-bounce;
+          animation-name: fa-bounce;
+  -webkit-animation-delay: var(--fa-animation-delay, 0s);
+          animation-delay: var(--fa-animation-delay, 0s);
+  -webkit-animation-direction: var(--fa-animation-direction, normal);
+          animation-direction: var(--fa-animation-direction, normal);
+  -webkit-animation-duration: var(--fa-animation-duration, 1s);
+          animation-duration: var(--fa-animation-duration, 1s);
+  -webkit-animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+          animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  -webkit-animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.28, 0.84, 0.42, 1));
+          animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.28, 0.84, 0.42, 1));
+}
+
+.fa-fade {
+  -webkit-animation-name: fa-fade;
+          animation-name: fa-fade;
+  -webkit-animation-delay: var(--fa-animation-delay, 0s);
+          animation-delay: var(--fa-animation-delay, 0s);
+  -webkit-animation-direction: var(--fa-animation-direction, normal);
+          animation-direction: var(--fa-animation-direction, normal);
+  -webkit-animation-duration: var(--fa-animation-duration, 1s);
+          animation-duration: var(--fa-animation-duration, 1s);
+  -webkit-animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+          animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  -webkit-animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.4, 0, 0.6, 1));
+          animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.4, 0, 0.6, 1));
+}
+
+.fa-beat-fade {
+  -webkit-animation-name: fa-beat-fade;
+          animation-name: fa-beat-fade;
+  -webkit-animation-delay: var(--fa-animation-delay, 0s);
+          animation-delay: var(--fa-animation-delay, 0s);
+  -webkit-animation-direction: var(--fa-animation-direction, normal);
+          animation-direction: var(--fa-animation-direction, normal);
+  -webkit-animation-duration: var(--fa-animation-duration, 1s);
+          animation-duration: var(--fa-animation-duration, 1s);
+  -webkit-animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+          animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  -webkit-animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.4, 0, 0.6, 1));
+          animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.4, 0, 0.6, 1));
+}
+
+.fa-flip {
+  -webkit-animation-name: fa-flip;
+          animation-name: fa-flip;
+  -webkit-animation-delay: var(--fa-animation-delay, 0s);
+          animation-delay: var(--fa-animation-delay, 0s);
+  -webkit-animation-direction: var(--fa-animation-direction, normal);
+          animation-direction: var(--fa-animation-direction, normal);
+  -webkit-animation-duration: var(--fa-animation-duration, 1s);
+          animation-duration: var(--fa-animation-duration, 1s);
+  -webkit-animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+          animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  -webkit-animation-timing-function: var(--fa-animation-timing, ease-in-out);
+          animation-timing-function: var(--fa-animation-timing, ease-in-out);
+}
+
+.fa-shake {
+  -webkit-animation-name: fa-shake;
+          animation-name: fa-shake;
+  -webkit-animation-delay: var(--fa-animation-delay, 0s);
+          animation-delay: var(--fa-animation-delay, 0s);
+  -webkit-animation-direction: var(--fa-animation-direction, normal);
+          animation-direction: var(--fa-animation-direction, normal);
+  -webkit-animation-duration: var(--fa-animation-duration, 1s);
+          animation-duration: var(--fa-animation-duration, 1s);
+  -webkit-animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+          animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  -webkit-animation-timing-function: var(--fa-animation-timing, linear);
+          animation-timing-function: var(--fa-animation-timing, linear);
+}
+
+.fa-spin {
+  -webkit-animation-name: fa-spin;
+          animation-name: fa-spin;
+  -webkit-animation-delay: var(--fa-animation-delay, 0s);
+          animation-delay: var(--fa-animation-delay, 0s);
+  -webkit-animation-direction: var(--fa-animation-direction, normal);
+          animation-direction: var(--fa-animation-direction, normal);
+  -webkit-animation-duration: var(--fa-animation-duration, 2s);
+          animation-duration: var(--fa-animation-duration, 2s);
+  -webkit-animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+          animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  -webkit-animation-timing-function: var(--fa-animation-timing, linear);
+          animation-timing-function: var(--fa-animation-timing, linear);
+}
+
+.fa-spin-reverse {
+  --fa-animation-direction: reverse;
+}
+
+.fa-pulse,
+.fa-spin-pulse {
+  -webkit-animation-name: fa-spin;
+          animation-name: fa-spin;
+  -webkit-animation-direction: var(--fa-animation-direction, normal);
+          animation-direction: var(--fa-animation-direction, normal);
+  -webkit-animation-duration: var(--fa-animation-duration, 1s);
+          animation-duration: var(--fa-animation-duration, 1s);
+  -webkit-animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+          animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  -webkit-animation-timing-function: var(--fa-animation-timing, steps(8));
+          animation-timing-function: var(--fa-animation-timing, steps(8));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-beat,
+.fa-bounce,
+.fa-fade,
+.fa-beat-fade,
+.fa-flip,
+.fa-pulse,
+.fa-shake,
+.fa-spin,
+.fa-spin-pulse {
+    -webkit-animation-delay: -1ms;
+            animation-delay: -1ms;
+    -webkit-animation-duration: 1ms;
+            animation-duration: 1ms;
+    -webkit-animation-iteration-count: 1;
+            animation-iteration-count: 1;
+    -webkit-transition-delay: 0s;
+            transition-delay: 0s;
+    -webkit-transition-duration: 0s;
+            transition-duration: 0s;
+  }
+}
+@-webkit-keyframes fa-beat {
+  0%, 90% {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+  }
+  45% {
+    -webkit-transform: scale(var(--fa-beat-scale, 1.25));
+            transform: scale(var(--fa-beat-scale, 1.25));
+  }
+}
+@keyframes fa-beat {
+  0%, 90% {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+  }
+  45% {
+    -webkit-transform: scale(var(--fa-beat-scale, 1.25));
+            transform: scale(var(--fa-beat-scale, 1.25));
+  }
+}
+@-webkit-keyframes fa-bounce {
+  0% {
+    -webkit-transform: scale(1, 1) translateY(0);
+            transform: scale(1, 1) translateY(0);
+  }
+  10% {
+    -webkit-transform: scale(var(--fa-bounce-start-scale-x, 1.1), var(--fa-bounce-start-scale-y, 0.9)) translateY(0);
+            transform: scale(var(--fa-bounce-start-scale-x, 1.1), var(--fa-bounce-start-scale-y, 0.9)) translateY(0);
+  }
+  30% {
+    -webkit-transform: scale(var(--fa-bounce-jump-scale-x, 0.9), var(--fa-bounce-jump-scale-y, 1.1)) translateY(var(--fa-bounce-height, -0.5em));
+            transform: scale(var(--fa-bounce-jump-scale-x, 0.9), var(--fa-bounce-jump-scale-y, 1.1)) translateY(var(--fa-bounce-height, -0.5em));
+  }
+  50% {
+    -webkit-transform: scale(var(--fa-bounce-land-scale-x, 1.05), var(--fa-bounce-land-scale-y, 0.95)) translateY(0);
+            transform: scale(var(--fa-bounce-land-scale-x, 1.05), var(--fa-bounce-land-scale-y, 0.95)) translateY(0);
+  }
+  57% {
+    -webkit-transform: scale(1, 1) translateY(var(--fa-bounce-rebound, -0.125em));
+            transform: scale(1, 1) translateY(var(--fa-bounce-rebound, -0.125em));
+  }
+  64% {
+    -webkit-transform: scale(1, 1) translateY(0);
+            transform: scale(1, 1) translateY(0);
+  }
+  100% {
+    -webkit-transform: scale(1, 1) translateY(0);
+            transform: scale(1, 1) translateY(0);
+  }
+}
+@keyframes fa-bounce {
+  0% {
+    -webkit-transform: scale(1, 1) translateY(0);
+            transform: scale(1, 1) translateY(0);
+  }
+  10% {
+    -webkit-transform: scale(var(--fa-bounce-start-scale-x, 1.1), var(--fa-bounce-start-scale-y, 0.9)) translateY(0);
+            transform: scale(var(--fa-bounce-start-scale-x, 1.1), var(--fa-bounce-start-scale-y, 0.9)) translateY(0);
+  }
+  30% {
+    -webkit-transform: scale(var(--fa-bounce-jump-scale-x, 0.9), var(--fa-bounce-jump-scale-y, 1.1)) translateY(var(--fa-bounce-height, -0.5em));
+            transform: scale(var(--fa-bounce-jump-scale-x, 0.9), var(--fa-bounce-jump-scale-y, 1.1)) translateY(var(--fa-bounce-height, -0.5em));
+  }
+  50% {
+    -webkit-transform: scale(var(--fa-bounce-land-scale-x, 1.05), var(--fa-bounce-land-scale-y, 0.95)) translateY(0);
+            transform: scale(var(--fa-bounce-land-scale-x, 1.05), var(--fa-bounce-land-scale-y, 0.95)) translateY(0);
+  }
+  57% {
+    -webkit-transform: scale(1, 1) translateY(var(--fa-bounce-rebound, -0.125em));
+            transform: scale(1, 1) translateY(var(--fa-bounce-rebound, -0.125em));
+  }
+  64% {
+    -webkit-transform: scale(1, 1) translateY(0);
+            transform: scale(1, 1) translateY(0);
+  }
+  100% {
+    -webkit-transform: scale(1, 1) translateY(0);
+            transform: scale(1, 1) translateY(0);
+  }
+}
+@-webkit-keyframes fa-fade {
+  50% {
+    opacity: var(--fa-fade-opacity, 0.4);
+  }
+}
+@keyframes fa-fade {
+  50% {
+    opacity: var(--fa-fade-opacity, 0.4);
+  }
+}
+@-webkit-keyframes fa-beat-fade {
+  0%, 100% {
+    opacity: var(--fa-beat-fade-opacity, 0.4);
+    -webkit-transform: scale(1);
+            transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    -webkit-transform: scale(var(--fa-beat-fade-scale, 1.125));
+            transform: scale(var(--fa-beat-fade-scale, 1.125));
+  }
+}
+@keyframes fa-beat-fade {
+  0%, 100% {
+    opacity: var(--fa-beat-fade-opacity, 0.4);
+    -webkit-transform: scale(1);
+            transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    -webkit-transform: scale(var(--fa-beat-fade-scale, 1.125));
+            transform: scale(var(--fa-beat-fade-scale, 1.125));
+  }
+}
+@-webkit-keyframes fa-flip {
+  50% {
+    -webkit-transform: rotate3d(var(--fa-flip-x, 0), var(--fa-flip-y, 1), var(--fa-flip-z, 0), var(--fa-flip-angle, -180deg));
+            transform: rotate3d(var(--fa-flip-x, 0), var(--fa-flip-y, 1), var(--fa-flip-z, 0), var(--fa-flip-angle, -180deg));
+  }
+}
+@keyframes fa-flip {
+  50% {
+    -webkit-transform: rotate3d(var(--fa-flip-x, 0), var(--fa-flip-y, 1), var(--fa-flip-z, 0), var(--fa-flip-angle, -180deg));
+            transform: rotate3d(var(--fa-flip-x, 0), var(--fa-flip-y, 1), var(--fa-flip-z, 0), var(--fa-flip-angle, -180deg));
+  }
+}
+@-webkit-keyframes fa-shake {
+  0% {
+    -webkit-transform: rotate(-15deg);
+            transform: rotate(-15deg);
+  }
+  4% {
+    -webkit-transform: rotate(15deg);
+            transform: rotate(15deg);
+  }
+  8%, 24% {
+    -webkit-transform: rotate(-18deg);
+            transform: rotate(-18deg);
+  }
+  12%, 28% {
+    -webkit-transform: rotate(18deg);
+            transform: rotate(18deg);
+  }
+  16% {
+    -webkit-transform: rotate(-22deg);
+            transform: rotate(-22deg);
+  }
+  20% {
+    -webkit-transform: rotate(22deg);
+            transform: rotate(22deg);
+  }
+  32% {
+    -webkit-transform: rotate(-12deg);
+            transform: rotate(-12deg);
+  }
+  36% {
+    -webkit-transform: rotate(12deg);
+            transform: rotate(12deg);
+  }
+  40%, 100% {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+  }
+}
+@keyframes fa-shake {
+  0% {
+    -webkit-transform: rotate(-15deg);
+            transform: rotate(-15deg);
+  }
+  4% {
+    -webkit-transform: rotate(15deg);
+            transform: rotate(15deg);
+  }
+  8%, 24% {
+    -webkit-transform: rotate(-18deg);
+            transform: rotate(-18deg);
+  }
+  12%, 28% {
+    -webkit-transform: rotate(18deg);
+            transform: rotate(18deg);
+  }
+  16% {
+    -webkit-transform: rotate(-22deg);
+            transform: rotate(-22deg);
+  }
+  20% {
+    -webkit-transform: rotate(22deg);
+            transform: rotate(22deg);
+  }
+  32% {
+    -webkit-transform: rotate(-12deg);
+            transform: rotate(-12deg);
+  }
+  36% {
+    -webkit-transform: rotate(12deg);
+            transform: rotate(12deg);
+  }
+  40%, 100% {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+  }
+}
+@-webkit-keyframes fa-spin {
+  0% {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg);
+  }
+}
+@keyframes fa-spin {
+  0% {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg);
+  }
+}
+.fa-rotate-90 {
+  -webkit-transform: rotate(90deg);
+          transform: rotate(90deg);
+}
+
+.fa-rotate-180 {
+  -webkit-transform: rotate(180deg);
+          transform: rotate(180deg);
+}
+
+.fa-rotate-270 {
+  -webkit-transform: rotate(270deg);
+          transform: rotate(270deg);
+}
+
+.fa-flip-horizontal {
+  -webkit-transform: scale(-1, 1);
+          transform: scale(-1, 1);
+}
+
+.fa-flip-vertical {
+  -webkit-transform: scale(1, -1);
+          transform: scale(1, -1);
+}
+
+.fa-flip-both,
+.fa-flip-horizontal.fa-flip-vertical {
+  -webkit-transform: scale(-1, -1);
+          transform: scale(-1, -1);
+}
+
+.fa-rotate-by {
+  -webkit-transform: rotate(var(--fa-rotate-angle, none));
+          transform: rotate(var(--fa-rotate-angle, none));
+}
+
+.fa-stack {
+  display: inline-block;
+  vertical-align: middle;
+  height: 2em;
+  position: relative;
+  width: 2.5em;
+}
+
+.fa-stack-1x,
+.fa-stack-2x {
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: var(--fa-stack-z-index, auto);
+}
+
+.svg-inline--fa.fa-stack-1x {
+  height: 1em;
+  width: 1.25em;
+}
+.svg-inline--fa.fa-stack-2x {
+  height: 2em;
+  width: 2.5em;
+}
+
+.fa-inverse {
+  color: var(--fa-inverse, #fff);
+}
+
+.sr-only,
+.fa-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.sr-only-focusable:not(:focus),
+.fa-sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.svg-inline--fa .fa-primary {
+  fill: var(--fa-primary-color, currentColor);
+  opacity: var(--fa-primary-opacity, 1);
+}
+
+.svg-inline--fa .fa-secondary {
+  fill: var(--fa-secondary-color, currentColor);
+  opacity: var(--fa-secondary-opacity, 0.4);
+}
+
+.svg-inline--fa.fa-swap-opacity .fa-primary {
+  opacity: var(--fa-secondary-opacity, 0.4);
+}
+
+.svg-inline--fa.fa-swap-opacity .fa-secondary {
+  opacity: var(--fa-primary-opacity, 1);
+}
+
+.svg-inline--fa mask .fa-primary,
+.svg-inline--fa mask .fa-secondary {
+  fill: black;
+}
+
+.fad.fa-inverse,
+.fa-duotone.fa-inverse {
+  color: var(--fa-inverse, #fff);
+}</style><link rel="icon" href="/Portfolio/favicon.ico"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1c1f24"><title>Hafeel Ahmed | Gameplay Programmer, Unreal Engine 5</title><script defer="defer" src="/Portfolio/static/js/main.65191bfd.js"></script><link href="/Portfolio/static/css/main.3216df68.css" rel="stylesheet"></head><body><div id="root"><a class="skip-link" href="#main">Skip to content</a><header class="hud"><div class="hud-inner"><a class="hud-player" href="/Portfolio"><img src="/Portfolio/logo.png" alt="" width="36" height="36"><span>Hafeel Ahmed</span></a><nav class="hud-nav" aria-label="Main"><a class="hud-link" href="/Portfolio">Home</a><a class="hud-link" href="/Portfolio/about">About</a><a class="hud-link" href="/Portfolio/projects">Projects</a><a class="hud-link" href="/Portfolio/contact">Contact</a></nav><a class="borg" href="https://hafeelahmed.github.io/AI/"><span class="borg-eye" aria-hidden="true"></span><span class="borg-text" data-text="AI Portfolio">AI Portfolio</span></a></div></header><main id="main" tabindex="-1"><article class="wrap page article"><a class="article-back" href="/Portfolio/projects"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="arrow-left" class="svg-inline--fa fa-arrow-left " role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"></path></svg> All projects</a><h1>Life Simulator</h1><p class="article-meta">Personal project · Unreal Engine 5.8</p><div class="article-content"><dl class="summary"><div><dt>What it is</dt><dd>An artificial-life simulation in 3D. Nobody tells the creatures how to survive. Evolution works it out.</dd></div><div><dt>My role</dt><dd>Concept and direction. Claude Code wrote the code, working under my direction.</dd></div><div><dt>Tools</dt><dd>Unreal Engine 5.8, C++20, Enhanced Input, Instanced Static Meshes, CMake, Claude Code.</dd></div><div><dt>Result</dt><dd>A working prototype. Trained creatures reached the 3,000-tick cap on all 8 test seeds. Random ones died out after 2,519 ticks on average.</dd></div></dl><p class="article-note">This is still a prototype, and I'm still improving it and adding to it.</p><figure class="article-figure"><video preload="none" loop="" playsinline="" controls="" src="/Portfolio/videos/life-simulator.mp4" poster="/Portfolio/images/life-simulator/start.jpg"></video><figcaption>A trained population at 20 ticks per second, then the camera following the fittest creature. The dotted circle and spokes are what its brain can see.</figcaption></figure><section class="article-section"><h2>The idea</h2><p>I was interested in evolution, and I wanted to see how a neural network learns. So the creatures, called Lives, get a small brain, a body and a limited amount of energy. Brains that do well get copied with small random changes. Brains that do badly don't get copied.</p><p>It uses the core systems of <a href="/Portfolio/article/grid-evolution">Grid Evolution</a>, which never depended on its renderer. That made it possible to put Unreal on top and swap the grid for smooth, continuous movement.</p><figure class="diagram"><div class="diagram-body"><ol class="flow"><li class="node node-plain"><strong>80 Lives, 9 Destroyers</strong><span>Dropped into a 64 × 48 m arena with food</span></li><li class="node node-plain"><strong>They live and die</strong><span>Every Life collects a score</span></li><li class="node node-good"><strong>Keep the 10 best brains</strong><span>They have to be different from each other</span></li><li class="node node-dark"><strong>Fill the next arena</strong><span>80% mutated copies, 20% exact copies</span></li></ol><p class="flow-loop"><span aria-hidden="true">↺</span> Then the next episode starts.</p></div><figcaption>An episode ends when every Life is dead, or at the tick cap.</figcaption></figure></section><section class="article-section"><h2>Design decisions</h2><h3>The enemy is simple</h3><p>Destroyers are hardcoded. They have no brain and only do two things: walk 5 to 8 metres, then stop and attack 10 times. Their energy never drains, so the only way to get rid of one is to fight it.</p><h3>Moving costs energy</h3><p>I wanted movement to cost energy from the start, because nothing is free. Every metre costs 0.5 energy, on top of the energy a Life loses just by being alive. Standing still while doing nothing costs extra too.</p><p>It matters more than it sounds. Without that cost, a creature gliding at full speed sweeps up food by accident, and even random brains reached the 5,000-tick cap on 4 of 5 seeds. If everybody survives, evolution has nothing to choose between.</p><h3>What gets rewarded</h3><p>I wanted staying alive, reproducing and defeating a Destroyer to pay off. This is the full score sheet:</p><div class="table-scroll"><table class="article-table"><thead><tr><th>What the Life did</th><th>Score</th></tr></thead><tbody><tr><td>Stayed alive for one tick</td><td>+1</td></tr><tr><td>Ate one piece of food</td><td>+20</td></tr><tr><td>Had an offspring</td><td>+40</td></tr><tr><td>Killed another Life</td><td>+25</td></tr><tr><td>Killed a Destroyer</td><td>+500</td></tr><tr><td>Ate the Destroyer it killed</td><td>+2,000</td></tr><tr><td>Stood still doing nothing, per tick</td><td>−0.5</td></tr><tr><td>Circled or wiggled in place, per tick</td><td>−1</td></tr></tbody></table></div></section><section class="article-section"><h2>How a creature sees and thinks</h2><p>A Life sees the world as 8 slices around its body, up to 6 metres away. Each slice reports how close the nearest food, Life, Destroyer and wall are, and how much energy the nearest body has. That suits steering: "food in my front-left slice" easily becomes "turn left a little".</p><figure class="diagram"><div class="diagram-body"><svg class="diagram-svg" viewBox="-230 -150 460 300" role="img" aria-label="A creature in the middle of a circle cut into eight equal slices. Food is in the front-left slice and a Destroyer is in the right slice."><path d="M0 0L-45.9 -110.9A120 120 0 0 1 45.9 -110.9Z" fill="#f5f5f2" stroke="#8b9086"></path><path d="M0 0L45.9 -110.9A120 120 0 0 1 110.9 -45.9Z" fill="#f5f5f2" stroke="#8b9086"></path><path d="M0 0L110.9 -45.9A120 120 0 0 1 110.9 45.9Z" fill="#f7cdc9" stroke="#8b9086"></path><path d="M0 0L110.9 45.9A120 120 0 0 1 45.9 110.9Z" fill="#f5f5f2" stroke="#8b9086"></path><path d="M0 0L45.9 110.9A120 120 0 0 1 -45.9 110.9Z" fill="#f5f5f2" stroke="#8b9086"></path><path d="M0 0L-45.9 110.9A120 120 0 0 1 -110.9 45.9Z" fill="#f5f5f2" stroke="#8b9086"></path><path d="M0 0L-110.9 45.9A120 120 0 0 1 -110.9 -45.9Z" fill="#f5f5f2" stroke="#8b9086"></path><path d="M0 0L-110.9 -45.9A120 120 0 0 1 -45.9 -110.9Z" fill="#c9ecce" stroke="#8b9086"></path><circle r="17" fill="#1249b8"></circle><path d="M-7 -22L0 -36L7 -22Z" fill="#1249b8"></path><circle cx="-49.5" cy="-49.5" r="7" fill="#23a33a"></circle><rect x="77" y="-11" width="22" height="22" fill="#d8281c"></rect><text x="0" y="-130" text-anchor="middle">ahead</text><text x="-128" y="-72" text-anchor="end">food: steer</text><text x="-128" y="-54" text-anchor="end">a little left</text><text x="130" y="5">Destroyer</text></svg></div><figcaption>8 slices with 5 readings each, plus 4 readings about itself (energy, attack ready, food towards the next offspring, speed), make 44 inputs.</figcaption></figure><figure class="diagram"><div class="diagram-body"><ol class="flow"><li class="node node-plain"><strong>44 inputs</strong><span>What it sees and feels</span></li><li class="node node-dark"><strong>16 + 16 neurons</strong><span>Two hidden layers</span></li><li class="node node-good"><strong>4 outputs</strong><span>Turn, throttle, attack, eat what it kills</span></li></ol></div><figcaption>The 44-16-16-4 network. All four outputs apply in the same tick, so a Life can move, eat and attack at once.</figcaption></figure></section><section class="article-section"><h2>From a grid to open space</h2><p>The random number generator, the network, evolution, episodes and the brain file format carried over from Grid Evolution. Everything that assumed cells had to change. The network shape changed as well, so the old brains can't be loaded and new ones had to be trained.</p><div class="table-scroll"><table class="article-table"><thead><tr><th>System</th><th>Grid Evolution</th><th>Life Simulator</th></tr></thead><tbody><tr><td>Space</td><td>Cells, one entity each</td><td>Float positions, discs that push apart</td></tr><tr><td>Neighbour lookup</td><td>Occupancy grid</td><td>2 m spatial hash</td></tr><tr><td>Senses</td><td>5×5 cells, 123 inputs</td><td>8 sectors around the body, 44 inputs</td></tr><tr><td>Brain outputs</td><td>Pick 1 of 7 actions</td><td>Turn, throttle, attack, consume</td></tr><tr><td>Per tick</td><td>One action</td><td>Move, eat on contact and attack together</td></tr><tr><td>Attacking</td><td>Any adjacent cell</td><td>Within a 120° cone in front</td></tr></tbody></table></div></section><section class="article-section"><h2>How it runs inside Unreal</h2><p>The simulation core never includes an Unreal header. The same source files compile into the game and into a standalone trainer and test runner. Inside Unreal, a single manager actor owns the simulation, and it's the only place where simulation types turn into Unreal types.</p><figure class="diagram"><div class="diagram-body"><div class="split"><div><h4>In the game</h4><ol class="flow"><li class="node node-dark"><strong>Simulation core</strong></li><li class="node node-plain"><strong>Manager actor</strong><span>Converts types and draws</span></li></ol></div><div><h4>On the command line</h4><ol class="flow"><li class="node node-dark"><strong>Simulation core</strong></li><li class="node node-plain"><strong>Trainer and 52 tests</strong><span>Built with CMake</span></li></ol></div></div></div><figcaption>One core, two homes. The trainer runs exactly the same rules as the game.</figcaption></figure><figure class="diagram"><div class="diagram-body"><ol class="flow"><li class="node node-dark"><strong>Sense and think</strong><span>All brains in one batch</span></li><li class="node node-plain"><strong>Lives act</strong><span>In a shuffled order, so nobody always goes first</span></li><li class="node node-danger"><strong>Destroyers act</strong></li><li class="node node-plain"><strong>Energy drains</strong><span>Empty means dead</span></li><li class="node node-good"><strong>Offspring</strong><span>For Lives that ate 5 food</span></li><li class="node node-plain"><strong>Food respawns</strong></li><li class="node node-plain"><strong>Scores and deaths</strong></li></ol></div><figcaption>One tick, always in this order.</figcaption></figure><div class="feature-list"><div class="feature-item"><span class="feature-number">Time</span><div><h3>Fixed ticks, smooth motion</h3><p>The simulation runs in whole ticks, from 1 to 640 per second or flat out, with a 12 ms budget per frame so it can't stall the game. Poses are blended between the last two ticks, so 5 ticks per second still looks smooth at 60 fps.</p></div></div><div class="feature-item"><span class="feature-number">Drawing</span><div><h3>Instanced meshes</h3><p>Everything is drawn with Instanced Static Mesh components and one material that reads colour and glow per instance. Instances are hidden and reused, never removed, and each component gets one batched update per frame.</p></div></div><div class="feature-item"><span class="feature-number">Tools</span><div><h3>A live inspector</h3><p>The HUD shows world stats, the best score of each episode and an inspector for the selected creature, including what its brain is asking for right now.</p></div></div></div></section><figure class="article-figure"><img loading="lazy" src="/Portfolio/images/life-simulator/follow.jpg" alt="Following the fittest creature with the inspector open"><figcaption>Following the fittest creature. "Brain says" shows the network's live turn and throttle values.</figcaption></figure><section class="article-section"><h2>Problems and fixes</h2><h3>Unreal already had those names</h3><p>Unreal has globals such as <code>GWarn</code> and <code>GEngine</code>, so constants with similar names became ambiguous. Several simulation files also reuse the same helper names, which collide when Unreal merges files into unity builds. Unity builds are switched off for this module.</p><h3>The colours were lying</h3><p>Auto-exposure brightened the mostly dark arena and washed everything out, so the camera uses a fixed exposure. The energy colour runs from blue (full) to red (starving) and looked pink halfway, because an HSV blend passes through magenta. A plain RGB blend fixed it.</p></section><section class="article-section"><h2>Results</h2><p>Averages over 8 seeds the brain had never seen, with a 3,000-tick cap:</p><div class="table-scroll"><table class="article-table"><thead><tr><th>Brains</th><th>Ticks until all die</th><th>Food eaten</th><th>Time idle</th></tr></thead><tbody><tr><td>Random</td><td>2,519</td><td>2,219</td><td>20.2%</td></tr><tr><td>Trained</td><td>3,000 (the cap, every seed)</td><td>3,780</td><td>0.2%</td></tr></tbody></table></div><p>The trained creatures also go after the Destroyers. A Destroyer stands still while it attacks, so a group can surround it and chip away from several sides. In the run below, 8 of the 9 were gone within 400 ticks.</p><div class="article-image-grid"><figure><img loading="lazy" src="/Portfolio/images/life-simulator/start.jpg" alt="Tick 102 with 8 Destroyers"><figcaption>Tick 102, with 8 Destroyers (orange diamonds) left.</figcaption></figure><figure><img loading="lazy" src="/Portfolio/images/life-simulator/overview.jpg" alt="Tick 390 with 1 Destroyer left"><figcaption>Tick 390, with only 1 left.</figcaption></figure></div><p>The trainer runs at about 11,500 ticks per second on one CPU core. The brain the game loads at startup took 400 episodes, about 70 seconds. The game itself reaches about 7,000 ticks per second at max speed with everything still being drawn, so you can sit and watch evolution happen.</p></section><figure class="article-figure"><img loading="lazy" src="/Portfolio/images/life-simulator/training.jpg" alt="Running at max speed after 124 episodes"><figcaption>124 episodes and over 600,000 ticks in about a minute and a half. The chart on the right shows the best fitness of each episode.</figcaption></figure></div></article></main><footer class="footer"><div class="wrap footer-inner"><nav class="footer-links" aria-label="Footer"><a href="/Portfolio">Home</a><a href="/Portfolio/about">About</a><a href="/Portfolio/projects">Projects</a><a href="/Portfolio/articles">Write-ups</a><a href="/Portfolio/contact">Contact</a></nav><p>© 2026 Hafeel Ahmed · Dubai, UAE</p><p class="footer-credits">Fonts: <a href="https://github.com/googlefonts/rubik">Rubik</a> and <a href="https://github.com/JetBrains/JetBrainsMono">JetBrains Mono</a> (SIL OFL 1.1). Icons: <a href="https://fontawesome.com/license/free">Font Awesome Free</a> (CC BY 4.0). The level artwork on the home page is an illustration drawn for this site.</p></div></footer></div></body></html>
