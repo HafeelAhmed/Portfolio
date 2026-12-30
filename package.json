@@ -32,6 +32,7 @@
 		"deploy": "gh-pages -d build",
 		"build": "react-scripts build",
 		"postbuild": "node scripts/prerender.js",
+		"preview": "node scripts/prerender.js --serve",
 		"test": "react-scripts test",
 		"eject": "react-scripts eject"
 	},

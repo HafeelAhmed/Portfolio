@@ -1,12 +1,43 @@
-import { render } from '@testing-library/react';
-import { BrowserRouter } from 'react-router-dom';
-import App from './App';
+import { render } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 
-test('renders without crashing', () => {
-  const { container } = render(
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  );
-  expect(container).toBeInTheDocument();
+import App from "./App";
+import INFO from "./data/user";
+
+beforeAll(() => {
+	window.scrollTo = () => {};
+	window.matchMedia = () => ({ matches: true });
+});
+
+const textAt = (path) =>
+	render(
+		<MemoryRouter initialEntries={[path]}>
+			<App />
+		</MemoryRouter>,
+	).container.textContent;
+
+test.each(["", "/about", "/projects", "/articles", "/contact"])(
+	"page %s renders",
+	(path) => {
+		expect(textAt(`/Portfolio${path}`)).not.toContain("fell off the map");
+	},
+);
+
+test.each(INFO.projects.map((p) => p.slug))("project %s renders", (slug) => {
+	expect(textAt(`/Portfolio/article/${slug}`)).not.toContain(
+		"fell off the map",
+	);
+});
+
+test.each(["life-simulator", "neat-creatures"])(
+	"%s credits Claude Code",
+	(slug) => {
+		expect(textAt(`/Portfolio/article/${slug}`)).toContain(
+			"Claude Code wrote the code, working under my direction",
+		);
+	},
+);
+
+test("Momentum Cube never claims C++", () => {
+	expect(textAt("/Portfolio/article/momentum-cube")).not.toContain("C++");
 });

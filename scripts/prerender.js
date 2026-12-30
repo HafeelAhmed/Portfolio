@@ -9,6 +9,9 @@
  *     without running JavaScript.
  * It also writes build/404.html and build/sitemap.xml.
  *
+ * `npm run preview` runs this file with --serve, which only serves the finished
+ * build at http://localhost:3000/Portfolio/ the way GitHub Pages would.
+ *
  * Browser: set PRERENDER_BROWSER to a Chrome/Edge executable, or it looks in the
  * usual Windows, macOS and Linux install locations.
  */
@@ -45,6 +48,8 @@ const MIME = {
 	".svg": "image/svg+xml",
 	".mp4": "video/mp4",
 	".txt": "text/plain",
+	".woff2": "font/woff2",
+	".xml": "application/xml",
 };
 
 function findBrowser() {
@@ -116,6 +121,24 @@ function writeSitemap(routes) {
 	);
 }
 
+function preview() {
+	http.createServer((req, res) => {
+		const urlPath = decodeURIComponent(req.url.split("?")[0]);
+		if (urlPath === "/") {
+			res.writeHead(302, { Location: `${BASE}/` }).end();
+			return;
+		}
+		let file = path.join(BUILD, urlPath.replace(BASE, ""));
+		if (!path.extname(file)) file = path.join(file, "index.html");
+		if (!urlPath.startsWith(BASE) || !file.startsWith(BUILD) || !fs.existsSync(file)) {
+			res.writeHead(404, { "Content-Type": MIME[".html"] }).end(fs.readFileSync(path.join(BUILD, "404.html")));
+			return;
+		}
+		res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream" });
+		fs.createReadStream(file).pipe(res);
+	}).listen(3000, "127.0.0.1", () => console.log("Preview: http://localhost:3000/Portfolio/  (Ctrl+C to stop)"));
+}
+
 async function main() {
 	const shellPath = path.join(BUILD, "index.html");
 	if (!fs.existsSync(shellPath)) {
@@ -141,22 +164,26 @@ async function main() {
 	const rendered = [];
 	try {
 		while (queue.length) {
-			const route = queue.shift();
-			const { html, links, title } = await renderPage(browser, origin, route);
-			const file = outputFile(route);
-			fs.mkdirSync(path.dirname(file), { recursive: true });
-			fs.writeFileSync(file, html);
-			rendered.push(route);
-			console.log(`prerender: ${route}  ->  "${title}"`);
+			// A few tabs at a time: quicker than one by one, still light on memory.
+			const batch = queue.splice(0, 4);
+			const pages = await Promise.all(batch.map((route) => renderPage(browser, origin, route)));
+			pages.forEach(({ html, links, title }, i) => {
+				const route = batch[i];
+				const file = outputFile(route);
+				fs.mkdirSync(path.dirname(file), { recursive: true });
+				fs.writeFileSync(file, html);
+				rendered.push(route);
+				console.log(`prerender: ${route}  ->  "${title}"`);
 
-			for (const href of links) {
-				if (!href || !href.startsWith(BASE)) continue;
-				const next = normalise(href);
-				if (!seen.has(next) && !path.extname(next)) {
-					seen.add(next);
-					queue.push(next);
+				for (const href of links) {
+					if (!href || !href.startsWith(BASE)) continue;
+					const next = normalise(href);
+					if (!seen.has(next) && !path.extname(next)) {
+						seen.add(next);
+						queue.push(next);
+					}
 				}
-			}
+			});
 		}
 
 		const notFound = await renderPage(browser, origin, NOT_FOUND_ROUTE);
@@ -171,7 +198,8 @@ async function main() {
 	console.log(`prerender: ${rendered.length} pages and sitemap.xml written.`);
 }
 
-main().catch((err) => {
+if (process.argv.includes("--serve")) preview();
+else main().catch((err) => {
 	console.error("prerender failed:", err);
 	process.exit(1);
 });
