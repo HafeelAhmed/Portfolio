@@ -1,74 +1,192 @@
-@import "../../../data/styles.css";
+.hud {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	background: var(--ink);
+	box-shadow: 0 var(--edge) 0 #000;
+}
 
-.nav-container {
-	margin: 0;
+.hud-inner {
 	display: flex;
-	justify-content: center;
 	align-items: center;
+	gap: 24px;
+	width: min(100% - 40px, var(--page));
+	min-height: 64px;
+	margin-inline: auto;
 }
 
-.navbar {
+.hud :focus-visible {
+	outline-color: var(--gate);
+}
+
+.hud-player {
 	display: flex;
-	justify-content: center;
 	align-items: center;
-	position: fixed;
-	top: 3vh;
-	z-index: 999;
-}
-
-.nav-background {
-	width: 380px;
-	height: 40px;
-	padding-left: 0%;
-	padding-right: 0%;
-	background: #fff;
-	box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
-	border-radius: 40px;
-}
-
-.nav-list {
-	display: flex;
-	justify-content: space-between;
-	list-style: none;
-	align-items: center;
-	margin-left: -16px;
-	margin-right: 20px;
-	margin-top: 11px;
-}
-
-.nav-item {
-	font-weight: bold;
-	font-size: 80%;
-}
-
-.nav-item.active a {
-	color: var(--link-color) !important;
-}
-
-.nav-item a {
+	gap: 12px;
+	min-height: 44px;
+	color: var(--on-ink);
+	font-weight: 700;
 	text-decoration: none;
-	color: var(--primary-color);
+	white-space: nowrap;
 }
 
-.nav-item a:hover {
-	color: var(--link-color);
-	transition: color 0.3s ease-in-out;
+.hud-nav {
+	display: flex;
+	gap: 4px;
+	margin-left: auto;
 }
 
-@media (max-width: 600px) {
-	.navbar {
-		margin-left: 25%;
-		margin-right: 25%;
-		width: 80%;
-		font-size: 80%;
+.hud-link {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 14px;
+	color: var(--on-ink-soft);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.hud-link:hover {
+	color: var(--on-ink);
+	background: var(--ink-raised);
+}
+
+.hud-link[aria-current] {
+	color: var(--ink);
+	background: var(--gate);
+}
+
+/* ---- AI portfolio button: a piece of machinery that doesn't belong here ----
+   The link itself stays unclipped so its focus outline is never cut off. */
+.borg {
+	--neon: #2ff3e0;
+	--alarm: #ff2d55;
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	padding: 0 20px 0 16px;
+	color: var(--neon);
+	font-family: var(--mono);
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-decoration: none;
+	text-transform: uppercase;
+	white-space: nowrap;
+	text-shadow: 0 0 8px rgba(47, 243, 224, 0.65);
+	filter: drop-shadow(0 0 5px rgba(47, 243, 224, 0.55));
+}
+
+/* Metal edge */
+.borg::before,
+.borg::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	clip-path: polygon(
+		12px 0, 62% 0, 66% 5px, 100% 5px, 100% calc(100% - 12px),
+		calc(100% - 12px) 100%, 38% 100%, 34% calc(100% - 5px),
+		0 calc(100% - 5px), 0 12px
+	);
+	background: linear-gradient(160deg, var(--neon), #3c5a63 35%, #20313a 60%, var(--neon));
+}
+
+/* Dark plate with scanlines */
+.borg::after {
+	inset: 2px;
+	z-index: -1;
+	background: repeating-linear-gradient(0deg, rgba(47, 243, 224, 0.13) 0 1px, transparent 1px 4px), #05090c;
+}
+
+.borg-eye {
+	width: 9px;
+	height: 9px;
+	background: var(--alarm);
+	box-shadow: 0 0 8px 2px var(--alarm);
+	animation: borg-eye 2.6s steps(1) infinite;
+}
+
+.borg-text {
+	position: relative;
+}
+
+/* Two offset copies of the label, shown only while the glitch runs. */
+.borg-text::before,
+.borg-text::after {
+	content: attr(data-text) / "";
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	animation: borg-glitch 7s steps(1) infinite;
+}
+
+.borg-text::before {
+	color: var(--alarm);
+	--shift: -3px;
+}
+
+.borg-text::after {
+	color: #fff;
+	--shift: 3px;
+	animation-delay: 0.08s;
+}
+
+.borg:hover,
+.borg:focus-visible {
+	filter: drop-shadow(0 0 10px var(--neon));
+}
+
+.borg:hover .borg-text::before,
+.borg:hover .borg-text::after,
+.borg:focus-visible .borg-text::before,
+.borg:focus-visible .borg-text::after {
+	animation-duration: 0.9s;
+}
+
+@keyframes borg-eye {
+	0%, 100% { opacity: 1; }
+	46% { opacity: 0.25; }
+	52% { opacity: 1; }
+	58% { opacity: 0.25; }
+	64% { opacity: 1; }
+}
+
+@keyframes borg-glitch {
+	0%, 100% { opacity: 0; }
+	90% { opacity: 0.9; transform: translateX(var(--shift)); clip-path: inset(10% 0 55% 0); }
+	93% { opacity: 0.9; transform: translateX(calc(var(--shift) * -1)); clip-path: inset(60% 0 8% 0); }
+	96% { opacity: 0.9; transform: translateX(var(--shift)); clip-path: inset(35% 0 40% 0); }
+	98% { opacity: 0; }
+}
+
+@media (max-width: 800px) {
+	.hud-inner {
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0 12px;
+		padding-top: 10px;
 	}
 
-	.nav-background {
-		width: 80%;
-		height: 40px;
+	.hud-nav {
+		order: 3;
+		width: 100%;
+		margin: 6px 0 0;
+		gap: 0;
 	}
 
-	.nav-item {
-		font-weight: bold;
+	.hud-link {
+		flex: 1;
+		justify-content: center;
+		padding: 0 6px;
+	}
+}
+
+@media (max-width: 380px) {
+	.hud-player span {
+		display: none;
 	}
 }

@@ -11,7 +11,6 @@ import Contact from "./pages/contact";
 import Notfound from "./pages/404";
 
 import { TRACKING_ID } from "./data/tracking";
-import "./App.css";
 
 function App() {
 	useEffect(() => {
@@ -21,17 +20,15 @@ function App() {
 	}, []);
 
 	return (
-		<div className="App">
-			<Routes>
-				<Route path="/Portfolio" element={<Homepage />} />
-				<Route path="/Portfolio/about" element={<About />} />
-				<Route path="/Portfolio/projects" element={<Projects />} />
-				<Route path="/Portfolio/articles" element={<Articles />} />
-				<Route path="/Portfolio/article/:slug" element={<ReadArticle />} />
-				<Route path="/Portfolio/contact" element={<Contact />} />
-				<Route path="*" element={<Notfound />} />
-			</Routes>
-		</div>
+		<Routes>
+			<Route path="/Portfolio" element={<Homepage />} />
+			<Route path="/Portfolio/about" element={<About />} />
+			<Route path="/Portfolio/projects" element={<Projects />} />
+			<Route path="/Portfolio/articles" element={<Articles />} />
+			<Route path="/Portfolio/article/:slug" element={<ReadArticle />} />
+			<Route path="/Portfolio/contact" element={<Contact />} />
+			<Route path="*" element={<Notfound />} />
+		</Routes>
 	);
 }
 

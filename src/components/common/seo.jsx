@@ -78,11 +78,10 @@ export const personJsonLd = {
 	worksFor: { "@type": "Organization", name: "Tenderizer Games" },
 	address: {
 		"@type": "PostalAddress",
-		addressLocality: "Thanjavur",
-		addressRegion: "Tamil Nadu",
-		addressCountry: "IN",
+		addressLocality: "Dubai",
+		addressCountry: "AE",
 	},
-	knowsAbout: ["Unreal Engine 5", "C++", "Blueprints", "Game AI"],
+	knowsAbout: ["Unreal Engine 5", "Blueprints", "Gameplay programming", "Game AI"],
 	sameAs: [INFO.socials.linkedin, INFO.socials.github],
 };
 

@@ -1,60 +1,46 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
+import INFO from "../../data/user";
+
 import "./styles/navBar.css";
 
-const NavBar = (props) => {
-	const { active } = props;
+const LINKS = [
+	{ id: "home", to: "/Portfolio", label: "Home" },
+	{ id: "about", to: "/Portfolio/about", label: "About" },
+	{ id: "projects", to: "/Portfolio/projects", label: "Projects" },
+	{ id: "contact", to: "/Portfolio/contact", label: "Contact" },
+];
 
-	return (
-		<React.Fragment>
-			<div className="nav-container">
-				<nav className="navbar">
-					<div className="nav-background">
-						<ul className="nav-list">
-							<li
-								className={
-									active === "home"
-										? "nav-item active"
-										: "nav-item"
-								}
-							>
-								<Link to="/Portfolio">Home</Link>
-							</li>
-							<li
-								className={
-									active === "about"
-										? "nav-item active"
-										: "nav-item"
-								}
-							>
-								<Link to="/Portfolio/about">About</Link>
-							</li>
-							<li
-								className={
-									active === "projects"
-										? "nav-item active"
-										: "nav-item"
-								}
-							>
-								<Link to="/Portfolio/projects">Projects</Link>
-							</li>
+const NavBar = ({ active }) => (
+	<header className="hud">
+		<div className="hud-inner">
+			<Link to="/Portfolio" className="hud-player">
+				<img src={INFO.main.logo} alt="" width="36" height="36" />
+				<span>Hafeel Ahmed</span>
+			</Link>
 
-							<li
-								className={
-									active === "contact"
-										? "nav-item active"
-										: "nav-item"
-								}
-							>
-								<Link to="/Portfolio/contact">Contact</Link>
-							</li>
-						</ul>
-					</div>
-				</nav>
-			</div>
-		</React.Fragment>
-	);
-};
+			<nav className="hud-nav" aria-label="Main">
+				{LINKS.map(({ id, to, label }) => (
+					<Link
+						key={id}
+						to={to}
+						className="hud-link"
+						aria-current={active === id ? "page" : undefined}
+					>
+						{label}
+					</Link>
+				))}
+			</nav>
+
+			<a className="borg" href={INFO.main.aiPortfolio}>
+				<span className="borg-eye" aria-hidden="true" />
+				<span className="borg-text" data-text="AI Portfolio">
+					AI Portfolio
+				</span>
+			</a>
+		</div>
+	</header>
+);
 
 export default NavBar;
