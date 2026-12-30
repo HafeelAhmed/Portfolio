@@ -131,7 +131,9 @@ function preview() {
 		let file = path.join(BUILD, urlPath.replace(BASE, ""));
 		if (!path.extname(file)) file = path.join(file, "index.html");
 		if (!urlPath.startsWith(BASE) || !file.startsWith(BUILD) || !fs.existsSync(file)) {
-			res.writeHead(404, { "Content-Type": MIME[".html"] }).end(fs.readFileSync(path.join(BUILD, "404.html")));
+			// Missing while a rebuild is running.
+			const notFound = path.join(BUILD, "404.html");
+			res.writeHead(404, { "Content-Type": MIME[".html"] }).end(fs.existsSync(notFound) ? fs.readFileSync(notFound) : "Not found");
 			return;
 		}
 		res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream" });

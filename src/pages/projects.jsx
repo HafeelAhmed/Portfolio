@@ -22,7 +22,7 @@ const Projects = () => {
 			<div className="wrap page">
 				<h1>Projects</h1>
 				<p className="page-lead">
-					Pick a level. The main ones have full{" "}
+					Pick a level. Most of the main ones have full{" "}
 					<Link to="/Portfolio/articles">write-ups</Link>. The side
 					quests are short.
 				</p>

@@ -36,12 +36,9 @@ const About = () => {
 						</p>
 						<p>
 							I've spent a little over three years building games
-							in Unreal Engine 5. Until September
-							2026 I worked at Tenderizer Games on ARES 2192, a
-							sci-fi racer. I worked on its AI and navigation,
-							which covered vehicle AI, car pathfinding, NPC
-							behaviour and a Buddy AI companion. I also made the
-							space station hub easier to find your way around.
+							in Unreal Engine 5. I've worked as
+							part of a studio team and on contract, on game AI,
+							navigation, bug fixing and dev tools.
 						</p>
 						<p>
 							If something can be explained with logic, I pick it

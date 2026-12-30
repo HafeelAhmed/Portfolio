@@ -28,6 +28,7 @@ const ProjectArticle = ({ project }) => {
 		overview = [],
 		contributions = [],
 		process = [],
+		credit,
 		externalLink,
 	} = project;
 
@@ -62,10 +63,12 @@ const ProjectArticle = ({ project }) => {
 						<strong>{role}</strong>
 					</div>
 				)}
-				<div className="project-info-card">
-					<span>Built with</span>
-					<strong>{engine}</strong>
-				</div>
+				{engine && (
+					<div className="project-info-card">
+						<span>Built with</span>
+						<strong>{engine}</strong>
+					</div>
+				)}
 				<div className="project-info-card">
 					<span>Type</span>
 					<strong>{type}</strong>
@@ -83,7 +86,7 @@ const ProjectArticle = ({ project }) => {
 
 			{contributions.length > 0 && (
 				<section className="article-section">
-					<h2>What I built</h2>
+					<h2>What I did</h2>
 					<ul className="project-article-list">
 						{contributions.map((text, i) => (
 							<li key={i}>{text}</li>
@@ -105,7 +108,7 @@ const ProjectArticle = ({ project }) => {
 				<div className="article-image-grid">
 					{images.map((img) => (
 						<figure key={img.src}>
-							<img src={img.src} alt={img.caption || title} />
+							<img src={img.src} alt={img.alt || img.caption || title} />
 							{img.caption && (
 								<figcaption>{img.caption}</figcaption>
 							)}
@@ -113,6 +116,8 @@ const ProjectArticle = ({ project }) => {
 					))}
 				</div>
 			)}
+
+			{credit && <p>{credit}</p>}
 
 			{externalLink && (
 				<section className="article-section article-section-last">

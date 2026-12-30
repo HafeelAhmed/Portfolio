@@ -38,6 +38,12 @@ test.each(["life-simulator", "neat-creatures"])(
 	},
 );
 
+test("Part of You credits its studio", () => {
+	expect(textAt("/Portfolio/article/part-of-you")).toContain(
+		"Game, art and screenshots by Team Sometimes Y",
+	);
+});
+
 test("Momentum Cube never claims C++", () => {
 	expect(textAt("/Portfolio/article/momentum-cube")).not.toContain("C++");
 });

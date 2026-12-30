@@ -52,6 +52,19 @@ const Homepage = () => {
 				<h2 className="section-title">Where I've worked</h2>
 				<div className="job slab">
 					<img
+						src="/Portfolio/images/part-of-you/stamp.jpg"
+						alt=""
+						width="72"
+						height="72"
+						loading="lazy"
+					/>
+					<div>
+						<h3>Part of You</h3>
+						<p>Contract developer</p>
+					</div>
+				</div>
+				<div className="job slab">
+					<img
 						src="/Portfolio/TenderizerGames.jpg"
 						alt=""
 						width="72"

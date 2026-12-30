@@ -23,10 +23,11 @@ const INFO = {
 		title: "Hafeel Ahmed",
 		tagline: "I build gameplay mechanics in Unreal Engine 5.",
 		description:
-			"I'm based in Dubai, UAE. Until September 2026 I was at Tenderizer Games, working on AI and navigation for ARES 2192.",
+			"I'm a gameplay programmer based in Dubai, UAE. I've worked on game AI, navigation, puzzle mechanics and dev tools.",
 		// Projects shown on the homepage, in this order.
 		featured: [
 			"ares2192",
+			"part-of-you",
 			"momentum-cube",
 			"life-simulator",
 			"neat-creatures",
@@ -55,6 +56,7 @@ const INFO = {
 	// The big ones, in this order. Every other project is a side quest.
 	mainProjects: [
 		"ares2192",
+		"part-of-you",
 		"momentum-cube",
 		"life-simulator",
 		"neat-creatures",
@@ -69,6 +71,35 @@ const INFO = {
 	 * built from the fields below (see components/projects/projectArticle.jsx).
 	 */
 	projects: [
+		{
+			slug: "part-of-you",
+			title: "Part of You",
+			description:
+				"A puzzle-adventure game by Team Sometimes Y, out now on Steam. I worked on it on contract: maintenance, bug fixes and a dev-only cheat menu.",
+			tech: "Contract • Released on Steam",
+			image: "/Portfolio/images/part-of-you/diner.jpg",
+			link: getArticleLink("part-of-you"),
+			type: "Released game",
+			role: "Contract developer",
+			overview: [
+				"You've lost your identity somewhere in the town of Hacksaw Springs. You meet over 100 characters there, and flip, stamp and swap facial features to get it back.",
+			],
+			contributions: [
+				"Maintained the game and fixed issues.",
+				"Made a cheat menu that only the developers can use.",
+			],
+			images: [
+				{ src: "/Portfolio/images/part-of-you/stamp.jpg", alt: "The stamp tool held up to a clown lifting a barbell" },
+				{ src: "/Portfolio/images/part-of-you/clown-tent.jpg", alt: "A circus tent full of clowns sitting on chairs" },
+				{ src: "/Portfolio/images/part-of-you/billboard.jpg", alt: "A hand-drawn election billboard in Hacksaw Springs" },
+				{ src: "/Portfolio/images/part-of-you/dialogue.jpg", alt: "A character called Laza Lincoln telling a story" },
+			],
+			credit: "Game, art and screenshots by Team Sometimes Y. The screenshots are from the game's Steam page.",
+			externalLink: {
+				label: "Part of You on Steam",
+				url: "https://store.steampowered.com/app/1919270/Part_of_You/",
+			},
+		},
 		{
 			slug: "ares2192",
 			title: "ARES 2192",
