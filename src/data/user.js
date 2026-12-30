@@ -120,7 +120,7 @@ const INFO = {
 			slug: "grid-evolution",
 			title: "Grid Evolution",
 			description:
-				"Artificial-life simulation in C++17 and raylib. Small neural networks learn to forage and survive through mutation and selection. My concept and direction, with the code written by AI.",
+				"Artificial-life simulation in C++17 and raylib. Small neural networks learn to forage and survive through mutation and selection.",
 			tech: "C++17 • raylib • OpenCL",
 			engine: "C++",
 			image: "/Portfolio/images/grid-evolution/trained.jpg",
@@ -130,7 +130,7 @@ const INFO = {
 			slug: "life-simulator",
 			title: "Life Simulator",
 			description:
-				"Creatures with small neural networks learn to eat, fight and survive in a 3D arena. My concept and direction, built with Claude Code.",
+				"Creatures with small neural networks learn to eat, fight and survive in a 3D arena.",
 			tech: "Unreal Engine 5.8 • C++20 • Neuroevolution",
 			engine: "UE5",
 			image: "/Portfolio/images/life-simulator/start.jpg",
@@ -140,7 +140,7 @@ const INFO = {
 			slug: "neat-creatures",
 			title: "NEAT Creatures",
 			description:
-				"A sandbox where creature brains grow new neurons as they evolve, in a predator and prey world and a game of hide and seek. My concept and direction, built with Claude Code.",
+				"A sandbox where creature brains grow new neurons as they evolve, in a predator and prey world and a game of hide and seek.",
 			tech: "C++17 • NEAT • Dear ImGui",
 			engine: "C++",
 			image: "/Portfolio/images/neat-creatures/ecosystem.jpg",

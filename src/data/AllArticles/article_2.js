@@ -13,7 +13,7 @@ export function article_2() {
 		title: "Grid Evolution",
 
 		description:
-			"An artificial-life simulation in C++17 and raylib. Small neural networks learn to forage, fight and survive through mutation and selection, with an optional OpenCL GPU backend. My concept and direction, with the code written by AI.",
+			"An artificial-life simulation in C++17 and raylib. Small neural networks learn to forage, fight and survive through mutation and selection, with an optional OpenCL GPU backend.",
 
 		keywords: [
 			"C++17",
@@ -53,10 +53,7 @@ export function article_2() {
 					</figcaption>
 				</figure>
 
-				<p className="article-note">
-					The idea and the direction are mine. AI wrote the code,
-					working under my direction.
-				</p>
+				
 
 				<div className="project-info-grid">
 					<div className="project-info-card">
@@ -64,8 +61,8 @@ export function article_2() {
 						<strong>C++17</strong>
 					</div>
 					<div className="project-info-card">
-						<span>Rendering</span>
-						<strong>raylib</strong>
+						<span>My role</span>
+						<strong>Concept and direction</strong>
 					</div>
 					<div className="project-info-card">
 						<span>Learning</span>
@@ -99,7 +96,7 @@ export function article_2() {
 						<Link to={getArticleLink("life-simulator")}>
 							Life Simulator
 						</Link>
-						, which was built with Claude Code under my direction.
+						.
 					</p>
 				</section>
 
@@ -211,7 +208,9 @@ export function article_2() {
 						else. The raylib GUI, a headless trainer and the test
 						runner all link against it. If simulation code ever
 						called raylib, the headless build would fail to link,
-						so the linker itself keeps the two apart.
+						so the linker itself keeps the two apart. The concept
+						is mine, and AI wrote the code, working under my
+						direction.
 					</p>
 
 					<div className="feature-list">

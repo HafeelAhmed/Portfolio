@@ -20,7 +20,7 @@ export function article_3() {
 		title: "Life Simulator",
 
 		description:
-			"Creatures with small neural networks evolve to eat, fight and survive in a 3D arena in Unreal Engine 5.8. My concept and direction, built with Claude Code.",
+			"Creatures with small neural networks evolve to eat, fight and survive in a 3D arena in Unreal Engine 5.8.",
 
 		keywords: [
 			"Unreal Engine 5",
@@ -41,7 +41,7 @@ export function article_3() {
 						],
 						[
 							"My role",
-							"Concept and direction. Claude Code wrote the code, working under my direction.",
+							"Concept and direction.",
 						],
 						[
 							"Tools",
@@ -119,6 +119,10 @@ export function article_3() {
 
 				<section className="article-section">
 					<h2>Design decisions</h2>
+					<p>
+						The concept is mine, and Claude Code wrote the code,
+						working under my direction.
+					</p>
 
 					<h3>The enemy is simple</h3>
 					<p>

@@ -15,7 +15,7 @@ export function article_4() {
 		title: "NEAT Creatures",
 
 		description:
-			"A sandbox for creatures whose brains grow as they evolve, in a predator and prey world and a game of hide and seek. My concept and direction, built with Claude Code.",
+			"A sandbox for creatures whose brains grow as they evolve, in a predator and prey world and a game of hide and seek.",
 
 		keywords: [
 			"C++17",
@@ -37,7 +37,7 @@ export function article_4() {
 						],
 						[
 							"My role",
-							"Concept and direction. Claude Code wrote the code, working under my direction.",
+							"Concept and direction.",
 						],
 						[
 							"Tools",
@@ -97,6 +97,10 @@ export function article_4() {
 
 				<section className="article-section">
 					<h2>Design decisions</h2>
+					<p>
+						The concept is mine, and Claude Code wrote the code,
+						working under my direction.
+					</p>
 
 					<div className="feature-list">
 						<div className="feature-item">
