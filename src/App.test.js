@@ -50,6 +50,11 @@ test("Part of You credits its studio", () => {
 	);
 });
 
-test("Momentum Cube never claims C++", () => {
-	expect(textAt("/Portfolio/article/momentum-cube")).not.toContain("C++");
-});
+test.each(["momentum-cube", "ares2192", "part-of-you"])(
+	"%s is Blueprints only and never claims C++",
+	(slug) => {
+		const text = textAt(`/Portfolio/article/${slug}`);
+		expect(text).toContain("Blueprints");
+		expect(text).not.toContain("C++");
+	},
+);

@@ -40,8 +40,11 @@ const INFO = {
 		// Every skill names the projects on this site where you can see it.
 		skills: [
 			{ name: "Unreal Engine 5", seenIn: ["momentum-cube", "ares2192"] },
-			{ name: "Blueprints", seenIn: ["momentum-cube", "dragon-scout"] },
-			{ name: "C++ in Unreal Engine", seenIn: ["ares2192"] },
+			{
+				name: "Blueprints",
+				seenIn: ["momentum-cube", "ares2192", "part-of-you"],
+			},
+			
 			{ name: "Puzzle mechanics", seenIn: ["momentum-cube"] },
 			{ name: "Behavior Trees", seenIn: ["dragon-scout"] },
 			{ name: "AI Perception", seenIn: ["dragon-scout"] },
@@ -77,8 +80,10 @@ const INFO = {
 			title: "Part of You",
 			description:
 				"A puzzle-adventure game by Team Sometimes Y, out now on Steam. I worked on it on contract: maintenance, bug fixes and a dev-only cheat menu.",
-			tech: "Contract • Released on Steam",
+			tech: "Unreal Engine • Blueprints • Contract",
+			engine: "Unreal Engine, Blueprints",
 			image: "/Portfolio/images/part-of-you/diner.jpg",
+			cover: "/Portfolio/images/part-of-you/cover.jpg",
 			link: getArticleLink("part-of-you"),
 			type: "Released game",
 			role: "Contract developer",
@@ -106,7 +111,7 @@ const INFO = {
 			title: "ARES 2192",
 			description:
 				"Sci-fi racer with a space station hub and races on a terraformed Mars. I worked on its vehicle AI, NPCs and navigation.",
-			tech: "Unreal Engine 5 • C++ • Blueprints",
+			tech: "Unreal Engine 5 • Blueprints",
 			engine: "UE5",
 			image: "/Portfolio/images/Ares/AresThumbnail.jpg",
 			link: getArticleLink("ares2192"),

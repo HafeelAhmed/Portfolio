@@ -16,7 +16,7 @@ export function article_1() {
 		keywords: [
 			"ARES 2192",
 			"Unreal Engine 5",
-			"C++",
+			
 			"Blueprints",
 			"Vehicle AI",
 			"Navigation",
@@ -36,7 +36,7 @@ export function article_1() {
 
 					<div className="project-tech-stack">
 						<span className="tech-badge">Unreal Engine 5</span>
-						<span className="tech-badge">C++</span>
+						
 						<span className="tech-badge">Blueprints</span>
 					</div>
 				</div>

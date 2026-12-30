@@ -1,9 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-const Project = ({ image, title, description, tech, link }) => (
+const Project = ({ image, cover = image, title, description, tech, link }) => (
 	<Link to={link} className="level slab">
-		<img src={image} alt="" loading="lazy" />
+		<img src={cover} alt="" loading="lazy" />
 		<div className="level-info">
 			<h3>{title}</h3>
 			<p>{description}</p>
