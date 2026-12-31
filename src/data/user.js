@@ -7,6 +7,7 @@ const INFO = {
 		email: "hafeelahmed06@gmail.com",
 		logo: "/Portfolio/logo.png",
 		aiPortfolio: "https://hafeelahmed.github.io/AI/",
+		resume: "/Portfolio/Hafeel_Ahmed_GameDev_Resume.pdf",
 	},
 
 	socials: {
@@ -44,7 +45,10 @@ const INFO = {
 				name: "Blueprints",
 				seenIn: ["momentum-cube", "ares2192", "part-of-you"],
 			},
-			
+			{
+				name: "C++",
+				seenIn: ["life-simulator", "neat-creatures", "grid-evolution"],
+			},
 			{ name: "Puzzle mechanics", seenIn: ["momentum-cube"] },
 			{ name: "Behavior Trees", seenIn: ["dragon-scout"] },
 			{ name: "AI Perception", seenIn: ["dragon-scout"] },
@@ -79,20 +83,22 @@ const INFO = {
 			slug: "part-of-you",
 			title: "Part of You",
 			description:
-				"A puzzle-adventure game by Team Sometimes Y, out now on Steam. I worked on it on contract: maintenance, bug fixes and a dev-only cheat menu.",
+				"A puzzle-adventure game by Team Sometimes Y, out now on Steam. I'm working on it on contract: maintaining gameplay systems, fixing bugs and building an internal debug menu.",
 			tech: "Unreal Engine • Blueprints • Contract",
 			engine: "Unreal Engine, Blueprints",
 			image: "/Portfolio/images/part-of-you/diner.jpg",
 			cover: "/Portfolio/images/part-of-you/cover.jpg",
 			link: getArticleLink("part-of-you"),
 			type: "Released game",
-			role: "Contract developer",
+			role: "Game Developer (Contract), June 2026 to present",
 			overview: [
 				"You've lost your identity somewhere in the town of Hacksaw Springs. You meet over 100 characters there, and flip, stamp and swap facial features to get it back.",
 			],
 			contributions: [
-				"Maintained the game and fixed issues.",
-				"Made a cheat menu that only the developers can use.",
+				"Extending and maintaining gameplay systems in the game's existing codebase.",
+				"Built an internal debug menu for gameplay testing. It can teleport the player, spawn items and skip dialogue.",
+				"Finding and fixing gameplay bugs, and reworking existing logic to make systems more reliable.",
+				"Testing new features, including edge cases.",
 			],
 			images: [
 				{ src: "/Portfolio/images/part-of-you/stamp.jpg", alt: "The stamp tool held up to a clown lifting a barbell" },

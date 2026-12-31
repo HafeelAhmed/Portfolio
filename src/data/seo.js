@@ -24,7 +24,7 @@ const SEO = [
 		path: "/Portfolio/about",
 		title: "About",
 		description:
-			"About Hafeel Ahmed, a gameplay programmer and Unreal Engine developer in Dubai, UAE, with a little over three years of building games in Unreal Engine 5.",
+			"About Hafeel Ahmed, a gameplay programmer and Unreal Engine developer in Dubai, UAE, with about a year of professional experience in Unreal Engine 5.",
 		keywords: [
 			"Hafeel Ahmed",
 			"Gameplay Programmer",

@@ -11,7 +11,7 @@ export function article_1() {
 		title: "ARES 2192",
 
 		description:
-			"Sci-fi racer built in Unreal Engine 5, with a space station hub and races on a terraformed Mars. I worked on its vehicle AI, NPCs, Buddy AI and navigation.",
+			"Sci-fi racer built in Unreal Engine 5, with a space station hub and races on a terraformed Mars. I worked on its multiplayer gameplay, vehicle AI, NPCs, Buddy AI and navigation.",
 
 		keywords: [
 			"ARES 2192",
@@ -56,7 +56,7 @@ export function article_1() {
 
 					<div className="project-info-card">
 						<span>Role</span>
-						<strong>Gameplay Programmer</strong>
+						<strong>Game Developer, January 2026 to September 2026</strong>
 					</div>
 
 					<div className="project-info-card">
@@ -117,6 +117,17 @@ export function article_1() {
 									development. It covered cosmetic
 									behaviour; interactions were to come
 									next.
+								</p>
+							</div>
+						</div>
+
+						<div className="feature-item">
+							<span className="feature-number">05</span>
+							<div>
+								<h3>Multiplayer gameplay</h3>
+								<p>
+									Multiplayer gameplay features and player
+									interaction systems.
 								</p>
 							</div>
 						</div>

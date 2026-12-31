@@ -35,10 +35,11 @@ const About = () => {
 							led me to games.
 						</p>
 						<p>
-							I've spent a little over three years building games
-							in Unreal Engine 5. I've worked as
-							part of a studio team and on contract, on game AI,
-							navigation, bug fixing and dev tools.
+							I have about a year of professional experience
+							building gameplay in Unreal Engine 5 with
+							Blueprints, and personal and team projects going
+							back to 2024. I worked on ARES 2192 at Tenderizer
+							Games, and I'm now on contract on Part of You.
 						</p>
 						<p>
 							If something can be explained with logic, I pick it

@@ -47,6 +47,7 @@ const MIME = {
 	".ico": "image/x-icon",
 	".svg": "image/svg+xml",
 	".mp4": "video/mp4",
+	".pdf": "application/pdf",
 	".txt": "text/plain",
 	".woff2": "font/woff2",
 	".xml": "application/xml",

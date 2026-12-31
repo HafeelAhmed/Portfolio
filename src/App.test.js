@@ -1,3 +1,4 @@
+import fs from "fs";
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
@@ -27,6 +28,17 @@ test.each(INFO.projects.map((p) => p.slug))("project %s renders", (slug) => {
 	expect(textAt(`/Portfolio/article/${slug}`)).not.toContain(
 		"fell off the map",
 	);
+});
+
+test.each(["", "/about", "/contact"])("page %s has the resume download", (path) => {
+	const { container } = render(
+		<MemoryRouter initialEntries={[`/Portfolio${path}`]}>
+			<App />
+		</MemoryRouter>,
+	);
+	const link = container.querySelector("a[download]");
+	expect(link.textContent).toContain("Download resume");
+	expect(fs.existsSync(link.getAttribute("href").replace("/Portfolio", "public"))).toBe(true);
 });
 
 test.each(["life-simulator", "neat-creatures"])(

@@ -38,6 +38,10 @@ const Homepage = () => {
 							<span className="menu-hint">{hint}</span>
 						</Link>
 					))}
+					<a href={INFO.main.resume} className="menu-item" download>
+						<span className="menu-label">Download resume</span>
+						<span className="menu-hint">PDF</span>
+					</a>
 				</nav>
 
 				<div className="hero-scene">
@@ -60,7 +64,7 @@ const Homepage = () => {
 					/>
 					<div>
 						<h3>Part of You</h3>
-						<p>Contract developer</p>
+						<p>Game Developer (Contract), June 2026 to present</p>
 					</div>
 				</div>
 				<div className="job slab">
@@ -73,7 +77,7 @@ const Homepage = () => {
 					/>
 					<div>
 						<h3>Tenderizer Games</h3>
-						<p>Game Developer, until September 2026</p>
+						<p>Game Developer, January 2026 to September 2026</p>
 					</div>
 				</div>
 			</div>

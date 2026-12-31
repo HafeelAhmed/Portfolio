@@ -1,6 +1,6 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import { faDownload, faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import {
 	faDiscord,
 	faLinkedin,
@@ -31,6 +31,10 @@ const Socials = () => (
 		>
 			<FontAwesomeIcon icon={faDiscord} />
 			Discord
+		</a>
+		<a className="plate" href={INFO.main.resume} download>
+			<FontAwesomeIcon icon={faDownload} />
+			Download resume
 		</a>
 	</div>
 );

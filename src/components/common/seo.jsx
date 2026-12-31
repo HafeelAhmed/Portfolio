@@ -80,7 +80,7 @@ export const personJsonLd = {
 		addressLocality: "Dubai",
 		addressCountry: "AE",
 	},
-	knowsAbout: ["Unreal Engine 5", "Blueprints",  "Gameplay programming", "Game AI"],
+	knowsAbout: ["Unreal Engine 5", "Blueprints", "C++", "Gameplay programming", "Game AI"],
 	sameAs: [INFO.socials.linkedin, INFO.socials.github],
 };
 
